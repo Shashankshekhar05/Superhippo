@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hippo Blogs — SuperHippo</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+<style>
+.post-list { display: flex; flex-direction: column; gap: 0; }
+.post-row { display: flex; gap: 22px; align-items: flex-start; padding: 28px 0; border-bottom: 1px solid var(--line-2); }
+.post-row:first-child { padding-top: 0; }
+.post-thumb-sq { width: 88px; height: 88px; border-radius: var(--r-md); display: grid; place-items: center; font-size: 32px; color: #fff; flex: none; }
+.post-cat { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 6px; }
+.post-title { font-family: var(--display); font-weight: 700; font-size: 17px; color: var(--ink); line-height: 1.3; letter-spacing: -.01em; margin-bottom: 7px; }
+.post-title:hover { color: var(--blue); }
+.post-excerpt { font-size: 14px; color: var(--body); line-height: 1.55; margin-bottom: 10px; }
+.post-meta { font-size: 12.5px; color: var(--muted); display: flex; align-items: center; gap: 10px; }
+.post-author { font-weight: 600; color: var(--ink-2); }
+.featured-post { background: #fff; border: 1px solid var(--line-2); border-radius: var(--r-xl); overflow: hidden; display: grid; grid-template-columns: 1fr 1fr; margin-bottom: 56px; }
+.featured-thumb { min-height: 340px; display: grid; place-items: center; font-size: 80px; color: #fff; }
+.featured-body { padding: 44px; display: flex; flex-direction: column; justify-content: center; }
+.newsletter-bar { background: var(--wash-blue); border-radius: var(--r-lg); padding: 36px 40px; display: flex; align-items: center; gap: 40px; flex-wrap: wrap; }
+@media(max-width:720px){ .featured-post{grid-template-columns:1fr;} .featured-thumb{min-height:200px;} .newsletter-bar{flex-direction:column;gap:18px;} .featured-body{padding:26px;} }
+</style>
+</head>
+<body data-page="resources">
+
+<section class="bg-paper">
+  <div class="wrap-wide" style="padding-top:64px;padding-bottom:0">
+    <div class="reveal" style="text-align:center;margin-bottom:44px">
+      <span class="eyebrow no-rule" style="justify-content:center">Hippo Blogs</span>
+      <h1 class="display" style="font-size:clamp(40px,5.5vw,64px);margin:14px auto 18px;max-width:18ch">Resources for growing your customer engagement</h1>
+      <p class="lede muted" style="max-width:52ch;margin:0 auto">Read about trending topics, understand business models, learn how to grow and stay ahead of your competition.</p>
+    </div>
+
+    <!-- Featured post -->
+    <div class="featured-post reveal">
+      <div class="featured-thumb" style="background:linear-gradient(135deg,#2F9CC0,#16449B)"><iconify-icon icon="solar:routing-2-bold"></iconify-icon></div>
+      <div class="featured-body">
+        <div class="post-cat"><span class="tag" style="background:var(--wash-blue);color:var(--blue)">On-Demand Industry</span></div>
+        <h2 style="font-family:var(--display);font-weight:800;font-size:clamp(22px,2.6vw,30px);color:var(--ink);letter-spacing:-.02em;line-height:1.2;margin:12px 0 14px">Engagement on Autopilot: How Hippo Takes Over Your Marketing Stress</h2>
+        <p style="font-size:15px;color:var(--body);line-height:1.6;margin-bottom:22px">In today's competitive landscape, keeping customers engaged is critical. Hippo's automation tools help businesses build trigger-based journeys that run 24/7 — without the manual effort.</p>
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:24px">
+          <div style="width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#2F9CC0,#16449B);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px">H</div>
+          <div><div style="font-weight:600;color:var(--ink);font-size:13.5px">Hippo Team</div><div style="font-size:12px;color:var(--muted)">18th March 2024</div></div>
+        </div>
+        <a class="btn btn-blue" href="#" style="width:fit-content">Read story <iconify-icon icon="ph:arrow-right"></iconify-icon></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="bg-paper" style="padding:0 0 80px">
+  <div class="wrap-wide">
+    <div class="split" style="gap:56px;align-items:flex-start">
+      <!-- Main post list -->
+      <div style="flex:2">
+        <h3 class="h-sm reveal" style="margin-bottom:24px;color:var(--muted);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em">All Articles</h3>
+        <div class="post-list reveal" id="postList"></div>
+        <div style="display:flex;justify-content:center;margin-top:36px">
+          <a class="btn btn-ghost btn-lg" href="#">Load more articles <iconify-icon icon="ph:arrow-down"></iconify-icon></a>
+        </div>
+      </div>
+
+      <!-- Sidebar -->
+      <div style="flex:1;position:sticky;top:88px">
+        <div class="card reveal" style="margin-bottom:22px">
+          <h4 class="h-sm" style="margin-bottom:6px">Subscribe to the newsletter</h4>
+          <p style="font-size:14px;color:var(--muted);margin-bottom:16px;line-height:1.5">Monthly insights on AI support, automation and growth. No spam.</p>
+          <form onsubmit="this.innerHTML='<p style=&quot;color:var(--teal-deep);font-weight:600&quot;>✓ Subscribed — check your inbox.</p>';return false" style="display:flex;flex-direction:column;gap:10px">
+            <input type="email" required placeholder="you@company.com" style="padding:11px 14px;border:1.5px solid var(--line-2);border-radius:var(--r-sm);font-family:var(--sans);font-size:14.5px;outline:none">
+            <button class="btn btn-blue" type="submit">Subscribe</button>
+          </form>
+        </div>
+
+        <div class="card reveal" style="margin-bottom:22px">
+          <h4 class="h-sm" style="margin-bottom:16px">Topics</h4>
+          <div style="display:flex;flex-wrap:wrap;gap:8px" id="topicTags"></div>
+        </div>
+
+        <div class="card reveal">
+          <h4 class="h-sm" style="margin-bottom:16px">Quick resources</h4>
+          <div style="display:flex;flex-direction:column;gap:0">
+            <a href="ai-voice-agent.html" class="dd-link" style="border-radius:var(--r-sm)"><span class="dd-ico" style="background:var(--wash-lilac);color:var(--ai)"><iconify-icon icon="solar:phone-calling-rounded-bold"></iconify-icon></span><span><span class="dd-title">AI Voice Agent</span><span class="dd-desc">See how it works</span></span></a>
+            <a href="pricing.html" class="dd-link" style="border-radius:var(--r-sm)"><span class="dd-ico" style="background:var(--wash-blue);color:var(--blue)"><iconify-icon icon="ph:tag-bold"></iconify-icon></span><span><span class="dd-title">Pricing</span><span class="dd-desc">Plans from $45/mo</span></span></a>
+            <a href="integrations.html" class="dd-link" style="border-radius:var(--r-sm)"><span class="dd-ico" style="background:var(--wash-teal);color:var(--teal-deep)"><iconify-icon icon="solar:widget-5-bold"></iconify-icon></span><span><span class="dd-title">Integrations</span><span class="dd-desc">WhatsApp, Shopify, Twilio+</span></span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script src="components.js"></script>
+<script>
+  const gradients = {
+    'WhatsApp': 'linear-gradient(135deg,#25D366,#128C7E)',
+    'Automation': 'linear-gradient(135deg,#1C6F92,#2F9CC0)',
+    'Engagement': 'linear-gradient(135deg,#16449B,#2F9CC0)',
+    'Retention': 'linear-gradient(135deg,#DB9122,#B5760F)',
+    'Growth': 'linear-gradient(135deg,#8A38F5,#16449B)',
+    'Marketing': 'linear-gradient(135deg,#E8302F,#DB9122)',
+  };
+  const icons = {
+    'WhatsApp': 'ph:whatsapp-logo-fill',
+    'Automation': 'solar:routing-2-bold',
+    'Engagement': 'solar:chat-square-like-bold',
+    'Retention': 'solar:graph-up-bold',
+    'Growth': 'solar:users-group-rounded-bold',
+    'Marketing': 'solar:megaphone-bold',
+  };
+
+  const posts = [
+    {title:'How can small businesses use WhatsApp to drive sales with Hippo?',excerpt:'A small business is deprived of many perks that a large corporation enjoys. Here\'s how WhatsApp levels the playing field.',cat:'WhatsApp',author:'Jungleworks',date:'9 Nov 2022'},
+    {title:'Must-use features for businesses to rule their WhatsApp customer support',excerpt:'89% of consumers are more likely to make a purchase when brands offer personalised experiences. WhatsApp is the key channel.',cat:'WhatsApp',author:'Jungleworks',date:'22 Aug 2022'},
+    {title:'How does gamification motivate customers to buy more?',excerpt:'People love to have fun. Adding game mechanics to your customer journey creates engagement loops that keep buyers coming back.',cat:'Engagement',author:'Jungleworks',date:'25 Jul 2022'},
+    {title:'10 Effective Customer Retention Strategies from Top Brands',excerpt:'Customer retention is defined as a company\'s ability to retain its customers over a specified period. Here are the top strategies.',cat:'Retention',author:'Jungleworks',date:'13 Jul 2022'},
+    {title:'Top 10 tips for customer churn reduction',excerpt:'If you\'re dealing with a churn issue, you\'re not alone. According to Statista, the average churn rate across all industries is 5.6%.',cat:'Retention',author:'Jungleworks',date:'23 Jun 2022'},
+    {title:'How to enhance customer engagements throughout the customer journey',excerpt:'It is the journey, not the destination that matters. Learn how to create meaningful touchpoints at every stage of the funnel.',cat:'Engagement',author:'Jungleworks',date:'13 Jun 2022'},
+    {title:'How Cart Abandonment Recovery is possible through WhatsApp',excerpt:'Even if you provide a rich e-commerce experience, there is still a high cart abandonment rate. WhatsApp can bring buyers back.',cat:'WhatsApp',author:'Jungleworks',date:'30 May 2022'},
+    {title:'Best email marketing platform — Hippo',excerpt:'Email remains one of the oldest and most effective forms of online marketing. Here\'s how Hippo makes it smarter.',cat:'Marketing',author:'Jungleworks',date:'20 Apr 2022'},
+    {title:'What are effective tools for great customer engagements?',excerpt:'With so many customers to keep happy, often with only a couple of seconds of attention, you need the right tools in your corner.',cat:'Engagement',author:'Hippo',date:'28 Mar 2022'},
+    {title:'WhatsApp Marketing: A necessity for 2022',excerpt:'WhatsApp is the world\'s most popular messaging platform. Its monthly active users crossed 2 billion — making it unmissable.',cat:'WhatsApp',author:'Jungleworks',date:'17 Mar 2022'},
+    {title:'Why is customer retention the ultimate growth strategy?',excerpt:'The best customer strategy for growth has been in front of you all this time — keeping the customers you already have.',cat:'Retention',author:'Hippo',date:'28 Feb 2022'},
+    {title:'How to increase customer engagement for your small business',excerpt:'What precisely do you see in a potential customer who lands on your site? Here is how to turn visitors into loyal advocates.',cat:'Growth',author:'Yelo',date:'18 Jan 2022'},
+    {title:'How to reduce churn rate and increase customer retention using marketing automation',excerpt:'It\'s a given fact that it\'s better to retain customers than to acquire new ones. Automation makes retention scalable.',cat:'Automation',author:'Jungleworks',date:'14 Jan 2022'},
+    {title:'Importance of Marketing Automation for Mobility Business',excerpt:'The mobility sector is one of the fastest-growing post-pandemic. Automation is the key to capturing demand at scale.',cat:'Automation',author:'Jungleworks',date:'4 Jan 2022'},
+    {title:'Personalise Customer Engagements with WhatsApp Widget',excerpt:'What is the first thing that comes to mind when you consider customer personalisation? The WhatsApp widget changes the game.',cat:'WhatsApp',author:'Jungleworks',date:'1 Dec 2021'},
+  ];
+
+  document.getElementById('postList').innerHTML = posts.map(p=>`
+    <div class="post-row">
+      <div class="post-thumb-sq" style="background:${gradients[p.cat]}"><iconify-icon icon="${icons[p.cat]}"></iconify-icon></div>
+      <div style="flex:1">
+        <div class="post-cat"><span class="tag" style="background:var(--paper);border:1px solid var(--line);color:var(--muted);font-size:11px">${p.cat}</span></div>
+        <a class="post-title" href="#">${p.title}</a>
+        <div class="post-excerpt">${p.excerpt}</div>
+        <div class="post-meta"><span class="post-author">${p.author}</span>·<span>${p.date}</span></div>
+      </div>
+    </div>`).join('');
+
+  const topics = ['WhatsApp','Automation','Engagement','Retention','Growth','Marketing','Customer Journey','Chatbots','Email'];
+  document.getElementById('topicTags').innerHTML = topics.map(t=>`<button class="cat-pill" style="font-size:12.5px;padding:7px 14px">${t}</button>`).join('');
+  document.querySelectorAll('.cat-pill').forEach(p=>p.addEventListener('click',()=>{
+    document.querySelectorAll('.cat-pill').forEach(x=>x.classList.remove('active'));
+    p.classList.add('active');
+  }));
+</script>
+<style>
+.cat-pill { border:1.5px solid var(--line); background:transparent; padding:9px 17px; border-radius:999px; font-family:var(--sans); font-weight:600; font-size:13.5px; color:var(--ink-2); cursor:pointer; transition:all .15s; }
+.cat-pill.active { background:var(--ink); color:#fff; border-color:var(--ink); }
+</style>
+</body>
+</html>

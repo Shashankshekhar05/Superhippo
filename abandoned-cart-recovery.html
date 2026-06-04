@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Recover Abandoned Carts — SuperHippo</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+</head>
+<body data-page="use-cases">
+<main id="ucRoot"></main>
+<script>
+window.UC = {
+  icon:'solar:cart-large-2-bold', category:'Abandoned Cart Recovery', accent:'var(--amber-deep)', wash:'var(--wash-amber)',
+  title:'Recover <span style="color:var(--amber-deep)">31% of abandoned carts</span> with automated nudges',
+  sub:'Even the best e-commerce experiences lose buyers to cart abandonment. SuperHippo triggers perfectly-timed, personalised messages across WhatsApp, email and push the moment a cart is left behind.',
+  heroMock:`<div class="mock" style="max-width:360px;width:100%"><div class="mock-bar"><iconify-icon icon="solar:cart-cross-bold" style="color:var(--amber-deep)"></iconify-icon><span class="mock-title" style="margin-left:0">Recovery flow · running</span></div><div style="padding:22px"><div style="text-align:center;margin-bottom:20px"><div style="font-family:var(--display);font-weight:800;font-size:52px;color:var(--amber-deep);letter-spacing:-.03em">31%</div><div style="font-size:14px;color:var(--muted)">of abandoned carts recovered</div></div><div style="display:flex;align-items:flex-end;gap:8px;height:80px;padding:0 8px;margin-bottom:12px">${[28,35,44,55,68,79].map((h,i)=>`<div style="flex:1;text-align:center"><div style="background:linear-gradient(180deg,#DB9122,#B5760F);border-radius:5px 5px 0 0;height:${h}px"></div><div style="font-size:10px;color:var(--muted);margin-top:4px">W${i+1}</div></div>`).join('')}</div><div style="display:flex;gap:10px"><div style="flex:1;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px;text-align:center"><div style="font-weight:700;color:var(--ink);font-size:18px">4,211</div><div style="font-size:11px;color:var(--muted)">carts recovered</div></div><div style="flex:1;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px;text-align:center"><div style="font-weight:700;color:#15803D;font-size:18px">$84k</div><div style="font-size:11px;color:var(--muted)">revenue saved</div></div></div></div></div>`,
+  stats:[['31%','carts recovered on average'],['3×','faster than email alone'],['$84k','avg. monthly revenue saved'],['1h','optimal first nudge window']],
+  offeringsEyebrow:'How recovery works', offeringsTitle:'Bring buyers back before they forget',
+  offerings:[
+    {icon:'solar:bell-bold',color:'var(--amber-deep)',wash:'var(--wash-amber)',title:'Instant trigger on abandonment',body:'The moment a cart is abandoned, SuperHippo fires the first message within minutes — before intent fades.',tags:['Real-time triggers','Configurable delay','Smart throttling']},
+    {icon:'ph:whatsapp-logo-fill',color:'#15803D',wash:'#E4F6EA',title:'WhatsApp-first sequences',body:'Reach customers where they actually respond. WhatsApp delivers 98% open rates versus 22% for email.',tags:['98% open rate','Rich media support','Two-way conversation']},
+    {icon:'solar:chart-square-bold',color:'#16449B',wash:'var(--wash-blue)',title:'Revenue attribution',body:'See exactly how much revenue each recovery flow generates — per channel, per campaign, per week.',tags:['Per-flow attribution','ROI tracking','A/B test variants']},
+  ],
+  deepDives:[
+    {chip:'Multi-channel sequences', title:'Hit them on the right channel at the right moment', body:'A single WhatsApp message is powerful. A coordinated sequence across WhatsApp, email and push is unstoppable. SuperHippo orchestrates all three from one workflow.',
+     bullets:['Send WhatsApp within 1 hour of abandonment','Follow up with email if unread after 6 hours','Push notification as a final nudge at 24 hours'],
+     mock:`<div class="mock"><div class="mock-bar"><iconify-icon icon="solar:routing-2-bold" style="color:var(--amber-deep)"></iconify-icon><span class="mock-title" style="margin-left:0">Recovery sequence</span></div><div style="padding:22px;display:flex;flex-direction:column;align-items:center;gap:0"><div style="display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:13.5px;color:var(--ink);padding:10px 16px;border-radius:12px;background:var(--wash-amber);color:var(--amber-deep)"><iconify-icon icon="solar:cart-cross-bold"></iconify-icon> Cart abandoned</div><div style="width:2px;height:18px;background:var(--line)"></div><div style="display:flex;gap:12px"><div style="display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;padding:9px 14px;border-radius:12px;background:#E4F6EA;color:#15803D"><iconify-icon icon="ph:whatsapp-logo-fill"></iconify-icon> 1h → WhatsApp</div><div style="display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;padding:9px 14px;border-radius:12px;background:var(--wash-blue);color:var(--blue)"><iconify-icon icon="ph:envelope-simple-fill"></iconify-icon> 6h → Email</div></div><div style="width:2px;height:18px;background:var(--line)"></div><div style="display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:13.5px;color:#fff;padding:10px 16px;border-radius:12px;background:var(--ink)"><iconify-icon icon="solar:cart-check-bold"></iconify-icon> Recovered · 31%</div></div></div>`},
+    {chip:'Personalisation', flip:true, color:'#8A38F5', wash:'var(--wash-lilac)', title:'Dynamic product content in every message', body:'Every recovery message shows the exact products left in cart, with images, prices and a direct checkout link — no generic blasts.',
+     bullets:['Pull real-time cart contents via API','Show product images and prices','One-tap link to pre-filled cart'],
+     mock:`<div class="mock"><div class="mock-bar"><iconify-icon icon="ph:whatsapp-logo-fill" style="color:#25D366"></iconify-icon><span class="mock-title" style="margin-left:0">Recovery message</span></div><div style="padding:20px;background:#E5DDD5;display:flex;flex-direction:column;gap:10px"><div style="background:#fff;border-radius:10px;padding:12px 14px;font-size:13px;color:var(--ink-2);max-width:88%;box-shadow:0 1px 1px rgba(0,0,0,.06)"><div style="font-weight:700;margin-bottom:6px">👋 Hey Maya, you left something behind!</div><div style="background:var(--paper);border-radius:8px;padding:10px;margin-bottom:8px;display:flex;gap:10px;align-items:center"><div style="width:40px;height:40px;background:var(--wash-blue);border-radius:8px;display:grid;place-items:center"><iconify-icon icon="ph:sneaker-bold" style="color:var(--blue)"></iconify-icon></div><div><div style="font-weight:600;font-size:12px">Running Shoes</div><div style="color:var(--blue);font-weight:700">$89.00</div></div></div>Complete your order — only 3 left in stock! 🛒</div></div></div>`},
+  ],
+  testimonial:{quote:'SuperHippo\'s cart recovery alone paid for the entire platform subscription in the first month. The WhatsApp sequences convert at 3× what email ever did.',initials:'SK',name:'Sneha Kapoor',role:'Head of Growth, D2C Brand',avBg:'linear-gradient(135deg,#DB9122,#B5760F)'},
+  ctaTitle:'Stop leaving revenue on the table', ctaSub:'Set up your first cart recovery flow in minutes — no engineering needed.'
+};
+</script>
+<script src="uctemplate.js"></script>
+<script src="components.js"></script>
+</body>
+</html>

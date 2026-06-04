@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Use Cases — SuperHippo</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+<style>
+.uc-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:24px; }
+.uc-card { background:#fff; border:1px solid var(--line-2); border-radius:var(--r-lg); padding:32px; display:flex; flex-direction:column; transition:transform .25s,box-shadow .25s,border-color .25s; text-decoration:none; }
+.uc-card:hover { transform:translateY(-4px); box-shadow:var(--shadow-md); border-color:transparent; }
+.uc-metric { font-family:var(--display); font-weight:800; font-size:28px; color:var(--ink); letter-spacing:-.02em; }
+@media(max-width:860px){ .uc-grid{grid-template-columns:1fr 1fr;} }
+@media(max-width:560px){ .uc-grid{grid-template-columns:1fr;} }
+</style>
+</head>
+<body data-page="use-cases">
+
+<!-- HERO -->
+<section class="bg-paper" style="padding:72px 0 56px;text-align:center">
+  <div class="wrap reveal">
+    <span class="eyebrow no-rule" style="justify-content:center">Use Cases</span>
+    <h1 class="display" style="font-size:clamp(40px,5.5vw,66px);margin:14px auto 0;max-width:15ch">One platform, <span style="color:var(--blue)">every play</span></h1>
+    <p class="lede muted measure-wide" style="margin:20px auto 0">From recovering abandoned carts to building loyalty programs — teams across industries use SuperHippo to grow revenue and retention across the customer journey.</p>
+  </div>
+</section>
+
+<!-- USE CASE GRID -->
+<section class="bg-paper" style="padding:0 0 96px">
+  <div class="wrap-wide">
+    <div class="uc-grid reveal" id="ucGrid"></div>
+  </div>
+</section>
+
+<!-- SPOTLIGHT: WhatsApp -->
+<section class="sec bg-white">
+  <div class="wrap-wide">
+    <div class="split">
+      <div class="reveal">
+        <span class="chip" style="background:#E4F6EA;color:#15803D;margin-bottom:16px"><iconify-icon icon="ph:whatsapp-logo-fill"></iconify-icon> WhatsApp Marketing</span>
+        <h2 class="h-lg" style="margin-bottom:14px">Turn WhatsApp into your highest-converting channel</h2>
+        <p class="lede" style="margin-bottom:20px">Run broadcasts, recover carts and answer buyers where they already are — with open rates traditional email can't match.</p>
+        <ul class="check-list" style="margin-bottom:24px">
+          <li><span class="ico"><iconify-icon icon="ph:check"></iconify-icon></span>Segmented broadcasts with rich media templates</li>
+          <li><span class="ico"><iconify-icon icon="ph:check"></iconify-icon></span>Two-way conversations that convert</li>
+          <li><span class="ico"><iconify-icon icon="ph:check"></iconify-icon></span>98% open rate vs 22% for email</li>
+        </ul>
+        <a class="link-arrow" href="whatsapp-marketing.html">Explore WhatsApp marketing <iconify-icon icon="ph:arrow-right"></iconify-icon></a>
+      </div>
+      <div class="reveal reveal-d2 mock">
+        <div class="mock-bar"><iconify-icon icon="ph:whatsapp-logo-fill" style="color:#25D366"></iconify-icon><span class="mock-title" style="margin-left:0">Broadcast · Spring sale</span></div>
+        <div style="padding:20px;background:#E5DDD5;display:flex;flex-direction:column;gap:10px">
+          <div style="background:#fff;border-radius:10px;padding:12px 14px;font-size:13px;color:var(--ink-2);max-width:88%;box-shadow:0 1px 1px rgba(0,0,0,.06)">🌸 Spring sale is live! 20% off everything — tap to shop your saved cart.</div>
+          <div style="background:#DCF8C6;border-radius:10px;padding:10px 12px;font-size:13px;max-width:72%;align-self:flex-end;box-shadow:0 1px 1px rgba(0,0,0,.06)">Show me the deals 🛍️</div>
+          <div style="display:flex;gap:18px;margin-top:6px;padding:12px;background:#fff;border-radius:10px">
+            <div style="text-align:center"><div style="font-weight:800;font-size:20px;color:#15803D">98%</div><div style="font-size:10px;color:var(--muted)">open rate</div></div>
+            <div style="text-align:center"><div style="font-weight:800;font-size:20px;color:#15803D">+34%</div><div style="font-size:10px;color:var(--muted)">CTR vs email</div></div>
+            <div style="text-align:center"><div style="font-weight:800;font-size:20px;color:#15803D">2.1k</div><div style="font-size:10px;color:var(--muted)">delivered</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPOTLIGHT: Cart Recovery -->
+<section class="sec bg-paper">
+  <div class="wrap-wide">
+    <div class="split" style="direction:rtl">
+      <div class="reveal" style="direction:ltr">
+        <span class="chip" style="background:var(--wash-amber);color:var(--amber-deep);margin-bottom:16px"><iconify-icon icon="solar:cart-large-2-bold"></iconify-icon> Abandoned Cart Recovery</span>
+        <h2 class="h-lg" style="margin-bottom:14px">Win back 31% of abandoned carts automatically</h2>
+        <p class="lede" style="margin-bottom:20px">Trigger perfectly-timed nudges across WhatsApp, email and push the moment a cart is abandoned — and bring buyers back before intent fades.</p>
+        <ul class="check-list" style="margin-bottom:24px">
+          <li><span class="ico"><iconify-icon icon="ph:check"></iconify-icon></span>Behavior-triggered, multi-channel sequences</li>
+          <li><span class="ico"><iconify-icon icon="ph:check"></iconify-icon></span>Dynamic product images, prices and checkout links</li>
+          <li><span class="ico"><iconify-icon icon="ph:check"></iconify-icon></span>Revenue attribution per recovery flow</li>
+        </ul>
+        <a class="link-arrow" href="abandoned-cart-recovery.html">Explore cart recovery <iconify-icon icon="ph:arrow-right"></iconify-icon></a>
+      </div>
+      <div class="reveal reveal-d2 mock" style="direction:ltr">
+        <div class="mock-bar"><iconify-icon icon="solar:cart-cross-bold" style="color:var(--amber-deep)"></iconify-icon><span class="mock-title" style="margin-left:0">Recovery flow · running</span></div>
+        <div style="padding:22px;text-align:center">
+          <div style="font-family:var(--display);font-weight:800;font-size:56px;color:var(--amber-deep);letter-spacing:-.03em">31%</div>
+          <p class="muted" style="font-size:14px;margin-bottom:20px">of abandoned carts recovered</p>
+          <div style="display:flex;align-items:flex-end;gap:10px;height:80px">
+            <div style="flex:1"><div style="background:linear-gradient(180deg,#DB9122,#B5760F);border-radius:5px 5px 0 0;height:28px"></div><div style="font-size:10px;color:var(--muted);margin-top:4px;text-align:center">W1</div></div>
+            <div style="flex:1"><div style="background:linear-gradient(180deg,#DB9122,#B5760F);border-radius:5px 5px 0 0;height:35px"></div><div style="font-size:10px;color:var(--muted);margin-top:4px;text-align:center">W2</div></div>
+            <div style="flex:1"><div style="background:linear-gradient(180deg,#DB9122,#B5760F);border-radius:5px 5px 0 0;height:44px"></div><div style="font-size:10px;color:var(--muted);margin-top:4px;text-align:center">W3</div></div>
+            <div style="flex:1"><div style="background:linear-gradient(180deg,#DB9122,#B5760F);border-radius:5px 5px 0 0;height:55px"></div><div style="font-size:10px;color:var(--muted);margin-top:4px;text-align:center">W4</div></div>
+            <div style="flex:1"><div style="background:linear-gradient(180deg,#DB9122,#B5760F);border-radius:5px 5px 0 0;height:68px"></div><div style="font-size:10px;color:var(--muted);margin-top:4px;text-align:center">W5</div></div>
+            <div style="flex:1"><div style="background:linear-gradient(180deg,#DB9122,#B5760F);border-radius:5px 5px 0 0;height:79px"></div><div style="font-size:10px;color:var(--muted);margin-top:4px;text-align:center">W6</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ALL USE CASES NAV GRID -->
+<section class="sec bg-white">
+  <div class="wrap-wide">
+    <div class="center reveal" style="margin-bottom:44px">
+      <span class="eyebrow">All use cases</span>
+      <h2 class="h-xl" style="margin:14px auto 0;max-width:20ch">Find the play that fits your business</h2>
+    </div>
+    <div class="grid-3 reveal" id="allUseCases"></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="sec bg-ink center"><div class="wrap"><div class="reveal">
+  <h2 class="display" style="font-size:clamp(32px,4.6vw,52px);max-width:20ch;margin:0 auto 18px">Find the play that grows your business</h2>
+  <p class="lede" style="color:#A9B7C8;max-width:46ch;margin:0 auto 30px">Tell us your goal and we'll show you exactly how SuperHippo gets you there.</p>
+  <a class="btn btn-white btn-lg" href="#" data-demo>Request a demo</a>
+</div></div></section>
+
+<script src="components.js"></script>
+<script>
+const ucs=[
+  {icon:'ph:whatsapp-logo-fill',color:'#25D366',wash:'#E4F6EA',title:'WhatsApp Marketing',body:'Broadcast, convert and support on the channel customers actually read.',metric:'98% open rate',href:'whatsapp-marketing.html'},
+  {icon:'solar:user-heart-rounded-bold',color:'#16449B',wash:'var(--wash-blue)',title:'Personalize Customer Journey',body:'Tailor every touch by behavior, segment and lifecycle stage.',metric:'+24% conversion',href:'personalize-journey.html'},
+  {icon:'solar:cart-large-2-bold',color:'#B5760F',wash:'var(--wash-amber)',title:'Recover Abandoned Carts',body:'Bring buyers back with timely, multi-channel nudges.',metric:'31% recovered',href:'abandoned-cart-recovery.html'},
+  {icon:'solar:graph-down-bold',color:'#DC2626',wash:'#FEE2E2',title:'Reduce Customer Churn',body:'Spot at-risk customers and re-engage before they leave.',metric:'-19% churn',href:'reduce-churn.html'},
+  {icon:'solar:clipboard-list-bold',color:'#1C6F92',wash:'var(--wash-teal)',title:'Run Surveys',body:'Collect CSAT, NPS and feedback right inside the conversation.',metric:'3× response rate',href:'surveys.html'},
+  {icon:'solar:medal-ribbons-star-bold',color:'#B5760F',wash:'var(--wash-amber)',title:'Loyalty Building',body:'Reward, refer and win new customers with automated programs.',metric:'+28% repeat rate',href:'loyalty-building.html'},
+  {icon:'solar:users-group-rounded-bold',color:'#16449B',wash:'var(--wash-blue)',title:'Customer Acquisition',body:'Capture, qualify and convert leads 24/7 with AI-powered chat and voice.',metric:'+22% conversion',href:'customer-acquisition.html'},
+];
+
+document.getElementById('ucGrid').innerHTML = ucs.map(u=>`
+  <a class="uc-card" href="${u.href}">
+    <div class="feature-ico" style="background:${u.wash};color:${u.color}"><iconify-icon icon="${u.icon}"></iconify-icon></div>
+    <h3 class="h-sm" style="margin:18px 0 9px">${u.title}</h3>
+    <p style="font-size:14.5px;color:var(--body);flex:1;margin-bottom:18px">${u.body}</p>
+    <div style="display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--line-2);padding-top:16px">
+      <span class="tag" style="background:var(--paper);border:1px solid var(--line);color:var(--ink-2);white-space:nowrap">${u.metric}</span>
+      <span class="link-arrow" style="font-size:13.5px">Learn more <iconify-icon icon="ph:arrow-right"></iconify-icon></span>
+    </div>
+  </a>`).join('');
+
+document.getElementById('allUseCases').innerHTML = ucs.map(u=>`
+  <a href="${u.href}" class="dd-link" style="border:1px solid var(--line-2);border-radius:var(--r-md);background:#fff;transition:all .2s;text-decoration:none" onmouseover="this.style.boxShadow='var(--shadow-md)';this.style.borderColor='transparent'" onmouseout="this.style.boxShadow='';this.style.borderColor='var(--line-2)'">
+    <span class="dd-ico" style="background:${u.wash};color:${u.color}"><iconify-icon icon="${u.icon}"></iconify-icon></span>
+    <span><span class="dd-title">${u.title}</span><span class="dd-desc">${u.metric}</span></span>
+  </a>`).join('');
+</script>
+</body>
+</html>

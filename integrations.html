@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Integrations — SuperHippo</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+<style>
+.int-card { display:flex; gap:14px; align-items:flex-start; background:#fff; border:1px solid var(--line-2); border-radius:var(--r-md); padding:20px; transition:transform .2s, box-shadow .2s, border-color .2s; }
+.int-card:hover { transform:translateY(-3px); box-shadow:var(--shadow-md); border-color:transparent; }
+.int-logo { width:48px; height:48px; border-radius:12px; display:grid; place-items:center; font-size:26px; flex:none; }
+.int-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+.cat-pill { border:1.5px solid var(--line); background:transparent; padding:9px 17px; border-radius:999px; font-family:var(--sans); font-weight:600; font-size:14px; color:var(--ink-2); cursor:pointer; transition:all .15s; }
+.cat-pill.active { background:var(--ink); color:#fff; border-color:var(--ink); }
+@media(max-width:860px){ .int-grid{grid-template-columns:1fr 1fr;} }
+@media(max-width:560px){ .int-grid{grid-template-columns:1fr;} }
+</style>
+</head>
+<body data-page="integrations">
+
+<section class="bg-paper">
+  <div class="wrap" style="padding-top:72px;padding-bottom:40px;text-align:center">
+    <div class="reveal">
+      <span class="eyebrow no-rule" style="justify-content:center">Integrations</span>
+      <h1 class="display" style="font-size:clamp(40px,5.5vw,66px);margin:14px auto 0;max-width:16ch">Connect SuperHippo to your stack</h1>
+      <p class="lede muted measure-wide" style="margin:20px auto 28px">Messaging, telephony, commerce, CRM and automation — plug in the tools you already use, or build your own with our API.</p>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap" id="cats"></div>
+    </div>
+  </div>
+</section>
+
+<section class="bg-paper" style="padding-bottom:96px">
+  <div class="wrap-wide">
+    <div class="int-grid reveal" id="grid"></div>
+  </div>
+</section>
+
+<section class="sec bg-ink">
+  <div class="wrap-wide">
+    <div class="split">
+      <div class="reveal"><span class="eyebrow">Developer API</span><h2 class="h-xl" style="margin:14px 0 16px">Build anything on the SuperHippo API</h2><p class="lede" style="color:#A9B7C8;margin-bottom:24px">REST APIs and webhooks for conversations, tickets, contacts and voice events. Move data in and out of your workflows in real time.</p><div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-white btn-lg" href="#">Read the docs</a><a class="btn btn-ghost btn-lg" href="#" data-demo style="color:#fff;border-color:rgba(255,255,255,.25)">Talk to us</a></div></div>
+      <div class="reveal reveal-d2 mock" style="background:#0E1B2E;border-color:rgba(255,255,255,.1)"><div class="mock-bar" style="background:#0E1B2E;border-color:rgba(255,255,255,.08)"><span class="mock-dot" style="background:#FF5F57"></span><span class="mock-dot" style="background:#FEBC2E"></span><span class="mock-dot" style="background:#28C840"></span><span class="mock-title" style="color:#6B7A8D">webhook.js</span></div><pre style="margin:0;padding:22px;font-family:var(--font-mono,monospace);font-size:12.5px;line-height:1.7;color:#C7D2E0;overflow-x:auto"><span style="color:#6B7A8D">// Subscribe to call outcomes</span>
+app.<span style="color:#6FCBE3">post</span>(<span style="color:#A5D6A7">"/superhippo/events"</span>, (req) =&gt; {
+  <span style="color:#C29BFF">const</span> e = req.body;
+  <span style="color:#C29BFF">if</span> (e.type === <span style="color:#A5D6A7">"call.completed"</span>) {
+    crm.<span style="color:#6FCBE3">upsertLead</span>({
+      phone: e.<span style="color:#F0B864">contact</span>,
+      score: e.<span style="color:#F0B864">intentScore</span>,
+      status: <span style="color:#A5D6A7">"qualified"</span>
+    });
+  }
+});</pre></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec bg-paper center"><div class="wrap"><div class="reveal"><h2 class="display" style="font-size:clamp(30px,4vw,46px);max-width:20ch;margin:0 auto 18px">Don’t see your tool?</h2><p class="lede muted" style="max-width:44ch;margin:0 auto 28px">We add integrations every month — and our API connects the rest. Tell us what you need.</p><a class="btn btn-blue btn-lg" href="#" data-demo>Request an integration</a></div></div></section>
+
+<script src="components.js"></script>
+<script>
+  const cats=['All','Messaging','Telephony','Commerce','CRM & Sales','Automation'];
+  const ints=[
+    ['WhatsApp','ph:whatsapp-logo-fill','#25D366','Messaging','Two-way chat, NOTP login and broadcast.'],
+    ['Twilio','ph:phone-call-fill','#F22F46','Telephony','Bring your own numbers and SIP trunks.'],
+    ['Plivo','ph:waveform-fill','#1B72BE','Telephony','Global voice and SMS connectivity.'],
+    ['Shopify','ph:shopping-bag-fill','#95BF47','Commerce','Order, cart and customer sync.'],
+    ['Wix','ph:globe-fill','#0C6EFC','Commerce','Embed chat and capture leads.'],
+    ['WordPress','ph:wordpress-logo-fill','#21759B','Commerce','One-click widget for any site.'],
+    ['Tookan','ph:truck-fill','#16449B','Automation','Dispatch and delivery workflows.'],
+    ['Jugnoo','ph:scooter-fill','#E4572E','Automation','On-demand operations sync.'],
+    ['Yelo','ph:storefront-fill','#E11D48','Commerce','Marketplace order updates.'],
+    ['Zapier','ph:lightning-fill','#FF4F00','Automation','Connect 5,000+ apps, no code.'],
+    ['Slack','ph:slack-logo-fill','#611f69','Automation','Notify and collaborate in channels.'],
+    ['HubSpot','ph:circles-three-fill','#FF7A59','CRM & Sales','Sync contacts, deals and activity.'],
+    ['Salesforce','ph:cloud-fill','#00A1E0','CRM & Sales','Push leads and call outcomes.'],
+    ['Google Calendar','ph:calendar-dots-fill','#4285F4','Automation','Live availability for bookings.'],
+    ['Stripe','ph:credit-card-fill','#635BFF','Commerce','Payment and subscription events.'],
+  ];
+  let active='All';
+  function render(){
+    document.getElementById('grid').innerHTML = ints.filter(i=>active==='All'||i[3]===active).map(i=>`
+      <div class="int-card"><div class="int-logo" style="background:${i[2]}14;color:${i[2]}"><iconify-icon icon="${i[1]}"></iconify-icon></div>
+      <div><div style="font-weight:700;color:var(--ink);font-size:15.5px;margin-bottom:3px">${i[0]}</div><div style="font-size:13px;color:var(--muted);line-height:1.45">${i[4]}</div><div class="tag" style="margin-top:10px;background:var(--paper);border:1px solid var(--line);color:var(--ink-2);font-size:11.5px;white-space:nowrap">${i[3]}</div></div></div>`).join('');
+  }
+  document.getElementById('cats').innerHTML = cats.map((c,i)=>`<button class="cat-pill ${i===0?'active':''}" data-cat="${c}">${c}</button>`).join('');
+  document.querySelectorAll('.cat-pill').forEach(p=>p.addEventListener('click',()=>{
+    document.querySelectorAll('.cat-pill').forEach(x=>x.classList.remove('active'));
+    p.classList.add('active'); active=p.dataset.cat; render();
+  }));
+  render();
+</script>
+</body>
+</html>

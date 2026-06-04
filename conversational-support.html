@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conversational Support — SuperHippo</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+<style>
+.inb { display:flex; align-items:center; gap:9px; padding:11px 12px; font-size:13px; font-weight:500; color:var(--ink-2); border-radius:9px; }
+.inb.active { background:var(--wash-blue); color:var(--blue); }
+.dotc { width:8px; height:8px; border-radius:50%; flex:none; }
+.kb { display:flex; align-items:center; gap:10px; padding:12px 4px; border-bottom:1px solid var(--line-2); font-size:14px; color:var(--ink-2); font-weight:500; }
+.kb:last-child { border-bottom:none; } .kb iconify-icon { color:var(--muted); font-size:18px; }
+</style>
+</head>
+<body data-page="products">
+<main id="ppRoot"></main>
+
+<script>
+window.PAGE = {
+  icon:'ph:chats-circle-fill', eyebrow:'Conversational Support', accentVar:'var(--blue)', washVar:'var(--wash-blue)',
+  title:'Instant conversations.<br><span style="color:var(--blue)">Seamless support.</span>',
+  sub:'Deliver real-time customer support across web, app and social with AI-powered chat that resolves queries faster — all from one shared inbox.',
+  stats:[['<2m','first response'],['68%','auto-resolved'],['1','shared inbox']],
+  heroMock:`<div class="mock" style="max-width:400px;width:100%"><div class="mock-bar"><span class="mock-dot" style="background:#FF5F57"></span><span class="mock-dot" style="background:#FEBC2E"></span><span class="mock-dot" style="background:#28C840"></span><span class="mock-title">Shared inbox</span></div><div style="display:grid;grid-template-columns:118px 1fr"><div style="border-right:1px solid var(--line-2);padding:12px"><div class="inb active"><span class="dotc" style="background:var(--ai)"></span>Maya</div><div class="inb"><span class="dotc" style="background:#25D366"></span>Dev</div><div class="inb"><span class="dotc" style="background:var(--blue)"></span>Lee</div><div class="inb"><span class="dotc" style="background:#22C55E"></span>Sara</div></div><div style="padding:18px;background:var(--paper)"><div class="bubble in" style="margin-bottom:9px">Hey — my order hasn't shipped yet, can you help?</div><div class="bubble out" style="margin-bottom:9px">Hi Maya! Order #4821 ships today and arrives Thursday. 📦</div><div class="bubble in" style="margin-bottom:9px">Amazing, thank you!</div><div style="display:flex;align-items:center;gap:8px;margin-top:12px;background:#fff;border:1px solid var(--line-2);border-radius:11px;padding:9px 12px"><iconify-icon icon="solar:magic-stars-bold" style="color:var(--ai)"></iconify-icon><span style="font-size:12px;color:var(--muted)">AI suggested reply</span><span class="tag" style="margin-left:auto;background:var(--wash-lilac);color:var(--ai)">Send</span></div></div></div></div>`,
+  pillarsEyebrow:'Faster, smarter support', pillarsTitle:'Everything your team needs to reply with confidence',
+  pillars:[
+    {icon:'solar:chat-square-like-bold',title:'AI-assisted replies',body:'Draft responses, summarize threads and surface saved answers so agents reply in seconds, not minutes.'},
+    {icon:'solar:transmission-bold',color:'#8A38F5',wash:'var(--wash-lilac)',title:'Bot-to-human handover',body:'Bots handle the routine and hand off to a human with full context the moment a conversation needs it.'},
+    {icon:'solar:widget-5-bold',color:'#1C6F92',wash:'var(--wash-teal)',title:'Omnichannel inbox',body:'Web chat, in-app, WhatsApp, email and social — every conversation in one place, never duplicated.'},
+    {icon:'solar:document-add-bold',color:'#B5760F',wash:'var(--wash-amber)',title:'Saved replies & plans',body:'Reusable snippets and guided plans keep responses on-brand and consistent across the whole team.'},
+    {icon:'solar:user-speak-rounded-bold',title:'Live visitor context',body:'See who you are talking to — page, device, order history and past chats — before you type a word.'},
+    {icon:'solar:chart-square-bold',color:'#15803D',wash:'#E4F6EA',title:'Built-in analytics',body:'Track response time, resolution rate and CSAT so you can spot what is working and what to fix.'},
+  ],
+  deepDives:[
+    {chip:'Shared inbox', title:'Connect with customers across every channel', body:'One inbox for chat, voice, email and WhatsApp. Switch channels without losing context and keep every reply consistent.', bullets:['Real-time responses across web, app and social','Assign, tag and collaborate as a team','Full conversation history follows the customer'],
+     mock:`<div class="mock"><div class="mock-bar"><span class="mock-dot" style="background:#FF5F57"></span><span class="mock-dot" style="background:#FEBC2E"></span><span class="mock-dot" style="background:#28C840"></span></div><div style="padding:20px;background:var(--paper)"><div style="display:flex;gap:8px;margin-bottom:14px"><span class="tag" style="background:#fff;border:1px solid var(--line);color:var(--ink-2)"><iconify-icon icon="ph:globe"></iconify-icon> Web</span><span class="tag" style="background:#fff;border:1px solid var(--line);color:var(--ink-2)"><iconify-icon icon="ph:whatsapp-logo"></iconify-icon> WhatsApp</span><span class="tag" style="background:#fff;border:1px solid var(--line);color:var(--ink-2)"><iconify-icon icon="ph:envelope-simple"></iconify-icon> Email</span></div><div class="bubble in" style="margin-bottom:8px">Can I reschedule my delivery to Friday?</div><div class="bubble out">Done! Your delivery is now set for Friday between 9–12. ✅</div></div></div>`},
+    {chip:'Help Center', flip:true, color:'#1C6F92', wash:'var(--wash-teal)', title:'Empower customers with self-service', body:'Reduce support load with a smart, searchable knowledge base that surfaces answers instantly — inside chat or on the web.', bullets:['AI search that answers in the customer’s words','Article suggestions surfaced right inside chat','One source of truth your whole team maintains'],
+     mock:`<div class="mock" id="help"><div class="mock-bar"><iconify-icon icon="ph:book-open-text-fill" style="color:var(--teal-deep)"></iconify-icon><span class="mock-title" style="margin-left:0">Knowledge base</span></div><div style="padding:22px"><div style="display:flex;align-items:center;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 15px;margin-bottom:16px"><iconify-icon icon="ph:magnifying-glass" style="color:var(--muted)"></iconify-icon><span style="color:var(--muted);font-size:14px">How do I reset my password?</span></div><div class="kb"><iconify-icon icon="ph:file-text"></iconify-icon> Getting started with SuperHippo</div><div class="kb"><iconify-icon icon="ph:file-text"></iconify-icon> Resetting your account password</div><div class="kb"><iconify-icon icon="ph:file-text"></iconify-icon> Managing team permissions</div><div class="kb"><iconify-icon icon="ph:file-text"></iconify-icon> Connecting WhatsApp Business</div></div></div>`},
+  ],
+  band:{eyebrow:'The impact', title:'Support that scales with demand', items:[['68%','tickets auto-resolved'],['<2m','median first response'],['97%','customer satisfaction'],['24/7','always-on coverage']]},
+  faqs:[
+    ['Which channels are supported?','Web chat, in-app messaging, WhatsApp, email and major social channels — all unified in one shared inbox.'],
+    ['How does bot-to-human handover work?','Bots resolve routine questions and instantly escalate to an available agent with the full conversation context attached.'],
+    ['Can agents use saved replies?','Yes. Build reusable snippets, saved plans and templates so responses stay fast, consistent and on-brand.'],
+    ['Does it integrate with our help center?','Absolutely. The AI surfaces relevant knowledge-base articles inside chat and lets customers self-serve before reaching an agent.'],
+  ],
+  faqTitle:'Support questions',
+  ctaTitle:'Turn every conversation into a great experience', ctaSub:'See how SuperHippo unifies chat, voice and self-service in one shared inbox.'
+};
+</script>
+<script src="productpage.js"></script>
+<script src="components.js"></script>
+</body>
+</html>

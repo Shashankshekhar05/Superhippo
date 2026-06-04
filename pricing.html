@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pricing — SuperHippo</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+<style>
+/* ---- Pricing-specific ---- */
+.price-tab-bar { display:flex; gap:4px; background:#F1F2F4; border-radius:999px; padding:5px; width:fit-content; margin:0 auto; }
+.ptab { border:none; background:transparent; font-family:var(--sans); font-weight:600; font-size:14.5px; color:var(--ink-2); padding:10px 22px; border-radius:999px; cursor:pointer; transition:background .15s,color .15s; white-space:nowrap; }
+.ptab.active { background:#fff; color:var(--ink); box-shadow:var(--shadow-sm); }
+
+.plan-section { margin-bottom:64px; }
+.plan-section-title { font-family:var(--display); font-weight:800; font-size:22px; color:var(--ink); letter-spacing:-.02em; margin-bottom:4px; }
+.plan-section-sub { font-size:14.5px; color:var(--muted); margin-bottom:28px; }
+
+.plans-row { display:grid; gap:22px; }
+.plans-row.cols-2 { grid-template-columns:repeat(2,1fr); }
+.plans-row.cols-3 { grid-template-columns:repeat(3,1fr); }
+.plan-card { background:#fff; border:1px solid var(--line-2); border-radius:var(--r-lg); padding:32px; display:flex; flex-direction:column; position:relative; transition:transform .2s,box-shadow .2s; }
+.plan-card:hover { transform:translateY(-3px); box-shadow:var(--shadow-md); }
+.plan-card.featured { border:2px solid var(--blue); box-shadow:0 20px 50px -20px rgba(22,68,155,.28); }
+.plan-badge { position:absolute; top:-14px; left:28px; background:var(--blue); color:#fff; font-size:12px; font-weight:700; padding:5px 13px; border-radius:999px; white-space:nowrap; letter-spacing:.03em; text-transform:uppercase; }
+.plan-name { font-family:var(--display); font-weight:800; font-size:20px; color:var(--ink); margin-bottom:4px; }
+.plan-tag { font-size:13.5px; color:var(--muted); margin-bottom:20px; }
+.plan-price { font-family:var(--display); font-weight:800; font-size:46px; color:var(--ink); letter-spacing:-.03em; line-height:1; }
+.plan-price sup { font-size:22px; vertical-align:top; margin-top:6px; display:inline-block; }
+.plan-price-sub { font-size:14px; color:var(--muted); font-weight:500; margin:6px 0 6px; }
+.plan-price-orig { font-size:15px; color:var(--muted); text-decoration:line-through; }
+.plan-cta { width:100%; margin:22px 0 24px; }
+.plan-divider { border:none; border-top:1px solid var(--line-2); margin:0 0 20px; }
+.plan-feat { display:flex; align-items:flex-start; gap:10px; padding:6px 0; font-size:14px; color:var(--ink-2); line-height:1.4; }
+.plan-feat iconify-icon { color:var(--teal-deep); font-size:17px; flex:none; margin-top:1px; }
+
+/* voice plan cards */
+.vplan { background:#fff; border:1px solid var(--line-2); border-radius:var(--r-lg); padding:28px; text-align:center; transition:transform .2s,box-shadow .2s; }
+.vplan:hover { transform:translateY(-3px); box-shadow:var(--shadow-md); }
+.vplan-mins { font-family:var(--display); font-weight:800; font-size:38px; color:var(--ink); letter-spacing:-.03em; }
+.vplan-label { font-size:13px; color:var(--muted); margin-bottom:16px; }
+
+/* compare table */
+.ctable { width:100%; border-collapse:collapse; }
+.ctable th { font-family:var(--sans); font-weight:700; font-size:14px; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; padding:14px 16px; text-align:left; background:var(--paper); border-bottom:2px solid var(--line); }
+.ctable th.center { text-align:center; }
+.ctable td { padding:14px 16px; border-bottom:1px solid var(--line-2); font-size:14px; color:var(--ink-2); }
+.ctable td.center { text-align:center; }
+.ctable td.feat { font-weight:600; color:var(--ink); }
+.ctable tr:hover td { background:var(--paper); }
+.ctable iconify-icon { font-size:19px; }
+.ctable .cat-row td { background:var(--paper-2); font-family:var(--display); font-weight:700; color:var(--ink); font-size:13px; letter-spacing:.04em; text-transform:uppercase; border-bottom:1px solid var(--line); }
+
+@media(max-width:860px) { .plans-row.cols-2, .plans-row.cols-3 { grid-template-columns:1fr; } .ctable{font-size:12.5px;} }
+</style>
+</head>
+<body data-page="pricing">
+
+<!-- HERO -->
+<section class="bg-paper" style="padding:72px 0 40px;text-align:center">
+  <div class="wrap reveal">
+    <span class="eyebrow no-rule" style="justify-content:center">Pricing</span>
+    <h1 class="display" style="font-size:clamp(40px,5.5vw,66px);margin:14px auto 0;max-width:18ch">Perfectly tailored for every stage of your growth</h1>
+    <p class="lede muted measure-wide" style="margin:18px auto 24px">Get started today — no credit card needed. Try free for 14 days.</p>
+    <div class="price-tab-bar" id="billingToggle">
+      <button class="ptab active" data-bill="annual">Billed Annually <span style="color:var(--teal-deep);font-size:12px;font-weight:700;margin-left:4px">Save 20%</span></button>
+      <button class="ptab" data-bill="monthly">Billed Monthly</button>
+    </div>
+  </div>
+</section>
+
+<!-- PLANS -->
+<section class="bg-paper" style="padding:40px 0 80px">
+  <div class="wrap-wide">
+
+    <!-- Support Automation -->
+    <div class="plan-section reveal">
+      <div class="plan-section-title">SuperHippo Suite <span style="font-size:14px;color:var(--muted);font-weight:400">— Support Automation</span></div>
+      <div class="plan-section-sub">Live chat, ticketing, help center and WhatsApp — in one unified platform</div>
+      <div class="plans-row cols-2" id="suitePlans"></div>
+    </div>
+
+    <!-- Marketing Automation -->
+    <div class="plan-section reveal">
+      <div class="plan-section-title">Marketing Automation</div>
+      <div class="plan-section-sub">Broadcast, email, SMS, push, popups and WhatsApp campaigns — with AI composition</div>
+      <div class="plans-row cols-2" id="marketingPlans"></div>
+    </div>
+
+    <!-- AI Voice Agent -->
+    <div class="plan-section reveal">
+      <div class="plan-section-title">AI Voice Agent</div>
+      <div class="plan-section-sub">Minutes-based plans for inbound and outbound voice automation</div>
+      <div class="plans-row cols-3" id="voicePlans"></div>
+    </div>
+
+    <div class="center reveal" style="margin-top:8px">
+      <p class="muted" style="font-size:14px;max-width:60ch;margin:0 auto">All plans include a 14-day free trial. Prices in USD. Need a custom volume or enterprise contract? <a href="#" data-demo style="color:var(--blue);font-weight:600">Talk to sales</a>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST LOGOS -->
+<section class="bg-white" style="padding:48px 0">
+  <div class="wrap-wide center reveal">
+    <p class="muted" style="font-size:13.5px;margin-bottom:26px;font-weight:600;letter-spacing:.04em;text-transform:uppercase">Trusted by teams at</p>
+    <div class="marquee"><div class="marquee-track" id="trustTrack"></div></div>
+  </div>
+</section>
+
+<!-- COMPARE TABLE -->
+<section class="sec bg-white">
+  <div class="wrap-wide">
+    <div class="center reveal" style="margin-bottom:44px">
+      <span class="eyebrow">Compare plans</span>
+      <h2 class="h-xl" style="margin:14px auto 0;max-width:18ch">Everything in every tier</h2>
+    </div>
+    <div class="reveal card" style="padding:0;overflow:hidden;overflow-x:auto">
+      <table class="ctable" id="compareTable"></table>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec bg-paper">
+  <div class="wrap" style="max-width:860px">
+    <div class="center reveal" style="margin-bottom:24px"><span class="eyebrow">FAQ</span><h2 class="h-xl" style="margin:14px auto 0">Pricing questions</h2></div>
+    <div class="reveal" id="faq"></div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="sec bg-ink center"><div class="wrap"><div class="reveal"><h2 class="display" style="font-size:clamp(32px,4.6vw,52px);max-width:20ch;margin:0 auto 18px">Not sure which plan fits?</h2><p class="lede" style="color:#A9B7C8;max-width:46ch;margin:0 auto 30px">Tell us about your volume and we'll recommend the right setup.</p><div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="btn btn-white btn-lg" href="#" data-demo>Talk to sales</a><a class="btn btn-ghost btn-lg" href="index.html" style="color:#fff;border-color:rgba(255,255,255,.25)">Explore platform</a></div></div></div></section>
+
+<script src="components.js"></script>
+<script>
+let bill = 'annual';
+
+const suitePlans = [
+  {name:'Starter', tag:'Best for solo entrepreneurs', ma:45, mm:109, mo:89, featured:false, desc:'Perfect for small teams starting with live chat and support.',
+   feats:['Live chat (unlimited)','4 agents','20 ticket collaborators','WhatsApp Multiplexer','400 knowledge base articles','Unlimited surveys','Post-chat feedback','Unified inbox']},
+  {name:'Growth', tag:'For small teams', ma:139, mm:159, mo:278, featured:true, desc:'Everything in Starter plus AI chatbots, full ticketing and more agents.',
+   feats:['Everything in Starter','AI chatbots','Full ticketing system','10 agents','Unlimited ticket collaborators','1,000 knowledge base articles','Personal WhatsApp sync','WhatsApp Multiplexer']},
+];
+
+const marketingPlans = [
+  {name:'Pro', tag:'For scaling businesses', ma:399, mm:899, mo:799, featured:false, desc:'All automation features for growing businesses with 10k contacts.',
+   feats:['All features in Starter','AI Message Crafter & Composer','Email, SMS, Push, Popup & WhatsApp','10,000 marketing contacts','500,000 emails/month','Additional emails: 10k for $4','Unlimited broadcasts','RFM & ROI stats']},
+  {name:'Enterprise', tag:'For bigger businesses', ma:649, mm:1499, mo:1299, featured:true, desc:'Unlimited scale with 50k+ contacts and custom journey triggers.',
+   feats:['All features in Growth & Pro','50,000 marketing contacts','Add-on: $500/250k contacts','Custom trigger-based journeys','1,000,000 emails/month','Additional emails: 10k for $3','AI Email Analyzer','Dedicated success manager']},
+];
+
+const voicePlans = [
+  {name:'Starter Plan', tag:'For solo users or small teams', mo:99, mins:600},
+  {name:'Growth Plan', tag:'For growing teams', mo:219, mins:2000, featured:true},
+  {name:'Pro Plan', tag:'For high-volume calling teams', mo:379, mins:4000},
+];
+
+function moneyFmt(n){ return n===null?'Custom':'$'+n.toLocaleString(); }
+
+function renderSuite(){
+  document.getElementById('suitePlans').innerHTML = suitePlans.map(p=>{
+    const price = bill==='annual'?p.ma:p.mm;
+    const orig = bill==='annual'?p.mm:null;
+    return `<div class="plan-card ${p.featured?'featured':''}">
+      ${p.featured?'<span class="plan-badge">Most popular</span>':''}
+      <div class="plan-name">${p.name}</div>
+      <div class="plan-tag">${p.tag}</div>
+      <div class="plan-price"><sup>$</sup>${price}</div>
+      <div class="plan-price-sub">per month${bill==='annual'?', billed annually':''}</div>
+      ${orig?`<div class="plan-price-orig">$${orig}/mo billed monthly</div>`:''}
+      <a class="btn ${p.featured?'btn-blue':'btn-ghost'} plan-cta" href="#" data-demo>${p.name==='Starter'?'Get started free':'Get started'}</a>
+      <hr class="plan-divider">
+      ${p.feats.map(f=>`<div class="plan-feat"><iconify-icon icon="ph:check-bold"></iconify-icon>${f}</div>`).join('')}
+    </div>`;
+  }).join('');
+  rebindDemo();
+}
+
+function renderMarketing(){
+  document.getElementById('marketingPlans').innerHTML = marketingPlans.map(p=>{
+    const price = bill==='annual'?p.ma:p.mm;
+    const orig = bill==='annual'?p.mm:null;
+    return `<div class="plan-card ${p.featured?'featured':''}">
+      ${p.featured?'<span class="plan-badge">Best value</span>':''}
+      <div class="plan-name">${p.name}</div>
+      <div class="plan-tag">${p.tag}</div>
+      <div class="plan-price"><sup>$</sup>${price}</div>
+      <div class="plan-price-sub">per month${bill==='annual'?', billed annually':''}</div>
+      ${orig?`<div class="plan-price-orig">$${orig}/mo billed monthly</div>`:''}
+      <a class="btn ${p.featured?'btn-blue':'btn-ghost'} plan-cta" href="#" data-demo>Get started</a>
+      <hr class="plan-divider">
+      ${p.feats.map(f=>`<div class="plan-feat"><iconify-icon icon="ph:check-bold"></iconify-icon>${f}</div>`).join('')}
+    </div>`;
+  }).join('');
+  rebindDemo();
+}
+
+function renderVoice(){
+  document.getElementById('voicePlans').innerHTML = voicePlans.map(p=>`
+    <div class="vplan ${p.featured?'featured':''}">
+      ${p.featured?'<div class="plan-badge" style="position:static;display:inline-block;margin-bottom:14px">Most popular</div>':''}
+      <div class="plan-name">${p.name}</div>
+      <div class="plan-tag" style="margin-bottom:16px">${p.tag}</div>
+      <div class="vplan-mins">${p.mins.toLocaleString()}</div>
+      <div class="vplan-label">minutes / month</div>
+      <div class="plan-price" style="font-size:38px"><sup>$</sup>${p.mo}</div>
+      <div class="plan-price-sub" style="margin-bottom:20px">per month</div>
+      <a class="btn ${p.featured?'btn-blue':'btn-ghost'}" href="#" data-demo style="width:100%">Get started</a>
+    </div>`).join('');
+  rebindDemo();
+}
+
+function rebindDemo(){
+  document.querySelectorAll('[data-demo]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();window.openDemo&&window.openDemo();}));
+}
+
+// billing toggle
+document.querySelectorAll('.ptab').forEach(t=>t.addEventListener('click',()=>{
+  document.querySelectorAll('.ptab').forEach(x=>x.classList.remove('active'));
+  t.classList.add('active'); bill=t.dataset.bill;
+  renderSuite(); renderMarketing();
+}));
+
+renderSuite(); renderMarketing(); renderVoice();
+
+// trust logos
+const logos=[['Jugnoo','ph:scooter-bold'],['Tookan','ph:truck-bold'],['Physics Wallah','solar:graduation-cap-bold'],['Patio','ph:storefront-bold'],['Tupuca','ph:bag-bold'],['Pedidos','ph:fork-knife-bold'],['ASAP','ph:lightning-bold'],['Yelo','ph:shopping-cart-bold']];
+const t=document.getElementById('trustTrack');
+const s=logos.map(l=>`<span class="logo-item"><iconify-icon icon="${l[1]}"></iconify-icon>${l[0]}</span>`).join('');
+t.innerHTML=s+s;
+
+// compare table
+const yes='<iconify-icon icon="ph:check-circle-fill" style="color:#22C55E"></iconify-icon>';
+const no='<iconify-icon icon="ph:minus" style="color:var(--faint)"></iconify-icon>';
+const compareRows=[
+  {cat:'Conversational Support'},
+  ['Unlimited live chat',yes,yes,'-','-'],
+  ['AI chatbots',no,yes,'-','-'],
+  ['Ticketing','Basic','Advanced','-','-'],
+  ['Ticket collaborators','20','Unlimited','-','-'],
+  ['WhatsApp Multiplexer',yes,yes,'-','-'],
+  ['Knowledge base articles','400','1,000','-','-'],
+  ['Unified inbox',yes,yes,'-','-'],
+  ['Surveys & feedback',yes,yes,'-','-'],
+  {cat:'Marketing Automation'},
+  ['AI Message Crafter',no,no,yes,yes],
+  ['Email marketing',no,no,yes,yes],
+  ['SMS marketing',no,no,yes,yes],
+  ['Push notifications',no,no,yes,yes],
+  ['Popup campaigns',no,no,yes,yes],
+  ['WhatsApp marketing',no,no,yes,yes],
+  ['Unlimited broadcasts',no,no,yes,yes],
+  ['Marketing contacts','-','-','10,000','50,000'],
+  ['Monthly emails','-','-','500,000','1,000,000'],
+  ['RFM & ROI stats',no,no,yes,yes],
+  {cat:'Platform'},
+  ['Agents','4','10','4','Unlimited'],
+  ['Additional agent pricing','$26/mo','$25/mo','$26/mo','$25/mo'],
+  ['Support','Email','Priority','Email','Dedicated CSM'],
+];
+
+const cell=v=>(v===yes||v===no)?v:`<span style="font-weight:600;color:var(--ink-2)">${v}</span>`;
+document.getElementById('compareTable').innerHTML=
+  `<thead><tr><th>Feature</th><th class="center">Starter</th><th class="center">Growth</th><th class="center">Pro</th><th class="center">Enterprise</th></tr></thead><tbody>`+
+  compareRows.map(r=>{
+    if(r.cat) return `<tr class="cat-row"><td colspan="5" style="padding:16px 18px">${r.cat}</td></tr>`;
+    return `<tr><td class="feat">${r[0]}</td>${r.slice(1).map(v=>`<td class="center">${cell(v)}</td>`).join('')}</tr>`;
+  }).join('')+`</tbody>`;
+
+// faq
+const faqs=[
+  ['Is there a free trial?','Yes. All plans include a 14-day free trial — no credit card required. Your account auto-transitions to your selected plan when the trial ends.'],
+  ['What is the difference between Support Automation and Marketing Automation?','Support Automation covers live chat, ticketing, help center and WhatsApp inbox. Marketing Automation adds broadcast, email, SMS, push and popup campaigns with AI composition tools.'],
+  ['How is voice usage billed?','Each AI Voice Agent plan includes a monthly minutes pool. Usage above the pool is billed per minute. Annual and high-volume options available — contact sales.'],
+  ['Can I mix plans?','Yes. You can subscribe to a Support Automation plan and a Marketing Automation plan independently, or add the AI Voice Agent on top.'],
+  ['Can I change plans anytime?','Absolutely. Upgrade, downgrade or switch billing cadence at any time. Changes are prorated automatically.'],
+  ['Are there discounts for annual billing?','Yes — annual billing saves up to 20% versus monthly across all plans.'],
+  ['What counts as a marketing contact?','Any unique customer record you target with a broadcast, campaign or automated journey. Contacts are counted across your active campaigns each month.'],
+];
+document.getElementById('faq').innerHTML=faqs.map(f=>`<div class="acc-item"><button class="acc-q">${f[0]}<iconify-icon icon="ph:plus"></iconify-icon></button><div class="acc-a"><div class="acc-a-inner">${f[1]}</div></div></div>`).join('');
+</script>
+</body>
+</html>

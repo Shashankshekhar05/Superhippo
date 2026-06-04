@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOTP — WhatsApp login without OTPs — SuperHippo</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+<style>
+.phone { width:248px; background:#0C1B2E; border-radius:38px; padding:11px; box-shadow:var(--shadow-lg); }
+.phone-screen { border-radius:28px; overflow:hidden; position:relative; }
+</style>
+</head>
+<body data-page="products">
+<main id="ppRoot"></main>
+<script>
+window.PAGE = {
+  icon:'solar:shield-check-bold', eyebrow:'NOTP', accentVar:'#15803D', washVar:'#E4F6EA',
+  title:'Login via WhatsApp.<br><span style="color:#15803D">No OTPs. No friction.</span>',
+  sub:'Let users authenticate with one tap on WhatsApp — no codes, no passwords. Higher conversion, lower cost, and a sign-in experience customers actually enjoy.',
+  stats:[['-90%','OTP SMS cost'],['1-tap','verification'],['+28%','login conversion']],
+  heroMock:`<div style="display:grid;place-items:center"><div class="phone"><div class="phone-screen" style="min-height:400px;background:#E5DDD5;display:flex;flex-direction:column"><div style="background:#075E54;color:#fff;padding:30px 16px 14px;display:flex;align-items:center;gap:10px"><iconify-icon icon="ph:whatsapp-logo-fill" style="font-size:26px"></iconify-icon><div><div style="font-weight:700;font-size:14px">SuperHippo</div><div style="font-size:11px;opacity:.8">Business · online</div></div></div><div style="flex:1;padding:18px 14px;display:flex;flex-direction:column;gap:10px"><div style="background:#fff;border-radius:10px;padding:11px 13px;font-size:13px;color:var(--ink-2);max-width:88%;box-shadow:0 1px 1px rgba(0,0,0,.06)">Tap below to securely sign in to your account.</div><div style="background:#DCF8C6;border-radius:10px;padding:11px 13px;font-size:13px;color:var(--ink-2);max-width:88%;align-self:flex-end;box-shadow:0 1px 1px rgba(0,0,0,.06)">✓ Verify my login</div><div style="background:#fff;border-radius:10px;padding:11px 13px;font-size:13px;color:#15803D;font-weight:600;max-width:90%;box-shadow:0 1px 1px rgba(0,0,0,.06)"><iconify-icon icon="solar:shield-check-bold"></iconify-icon> You're signed in — welcome back!</div></div></div></div></div>`,
+  pillarsEyebrow:'A better way to verify', pillarsTitle:'Authentication your customers will thank you for',
+  pillars:[
+    {icon:'solar:cursor-bold',color:'#15803D',wash:'#E4F6EA',title:'One-tap verification',body:'Customers confirm their identity with a single tap in WhatsApp — no codes to copy, no passwords to forget.'},
+    {icon:'solar:dollar-minimalistic-bold',color:'#B5760F',wash:'var(--wash-amber)',title:'Slash SMS OTP costs',body:'Replace expensive SMS one-time-passwords with WhatsApp and cut verification spend by up to 90%.'},
+    {icon:'solar:graph-up-bold',title:'Higher conversion',body:'Remove the drop-off of code entry and watch sign-up and login completion rates climb.'},
+    {icon:'solar:lock-keyhole-minimalistic-bold',color:'#8A38F5',wash:'var(--wash-lilac)',title:'Secure by design',body:'Verification is tied to the user’s own WhatsApp number — phishing-resistant and fraud-resistant.'},
+    {icon:'solar:global-bold',color:'#1C6F92',wash:'var(--wash-teal)',title:'Global reach',body:'WhatsApp works where SMS is unreliable or costly — verify customers anywhere, instantly.'},
+    {icon:'solar:code-square-bold',title:'Drop-in integration',body:'Add NOTP to web and mobile flows with a lightweight SDK and a few lines of code.'},
+  ],
+  deepDives:[
+    {chip:'How it works', color:'#15803D', wash:'#E4F6EA', title:'Three taps from prompt to signed in', body:'The customer triggers login, confirms in WhatsApp and lands authenticated — all in a few seconds, with no codes in between.',
+     bullets:['User initiates login on your site or app','A WhatsApp prompt confirms it’s really them','Your app receives a verified, trusted session'],
+     mock:`<div class="mock"><div class="mock-bar"><iconify-icon icon="solar:shield-check-bold" style="color:#15803D"></iconify-icon><span class="mock-title" style="margin-left:0">NOTP flow</span></div><div style="padding:22px;display:flex;flex-direction:column;gap:14px"><div style="display:flex;align-items:center;gap:13px"><div style="width:34px;height:34px;border-radius:50%;background:var(--wash-blue);color:var(--blue);display:grid;place-items:center;font-weight:700;font-size:13px">1</div><div style="font-size:14px;color:var(--ink-2)"><b style="color:var(--ink)">Initiate</b> — user taps “Continue with WhatsApp”</div></div><div style="display:flex;align-items:center;gap:13px"><div style="width:34px;height:34px;border-radius:50%;background:#E4F6EA;color:#15803D;display:grid;place-items:center;font-weight:700;font-size:13px">2</div><div style="font-size:14px;color:var(--ink-2)"><b style="color:var(--ink)">Confirm</b> — one-tap prompt in WhatsApp</div></div><div style="display:flex;align-items:center;gap:13px"><div style="width:34px;height:34px;border-radius:50%;background:var(--wash-lilac);color:var(--ai);display:grid;place-items:center;font-weight:700;font-size:13px">3</div><div style="font-size:14px;color:var(--ink-2)"><b style="color:var(--ink)">Authenticated</b> — verified session, zero codes</div></div></div></div>`},
+    {chip:'The economics', flip:true, color:'#B5760F', wash:'var(--wash-amber)', title:'Lower cost, higher completion', body:'Every SMS OTP costs money and loses users to typos and timeouts. NOTP removes both — cheaper and higher-converting.',
+     bullets:['Up to 90% lower per-verification cost','No code-entry drop-off or timeouts','Works globally where SMS is unreliable'],
+     mock:`<div class="mock"><div class="mock-bar"><iconify-icon icon="solar:chart-square-bold" style="color:var(--amber-deep)"></iconify-icon><span class="mock-title" style="margin-left:0">SMS OTP vs NOTP</span></div><div style="padding:24px"><div style="margin-bottom:18px"><div style="display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:6px"><span>SMS OTP cost</span><span>$1.00</span></div><div style="height:14px;background:#F1F2F4;border-radius:999px;overflow:hidden"><div style="height:100%;width:100%;background:var(--grey-400,#C0C0C0)"></div></div></div><div><div style="display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:6px"><span>NOTP cost</span><span style="color:#15803D;font-weight:700">$0.10</span></div><div style="height:14px;background:#F1F2F4;border-radius:999px;overflow:hidden"><div style="height:100%;width:10%;background:#22C55E"></div></div></div><div style="margin-top:20px;text-align:center"><span class="stat-num" style="font-size:40px;color:#15803D">90%</span><p class="muted" style="font-size:13px">lower verification cost</p></div></div></div>`},
+  ],
+  faqs:[
+    ['What is NOTP?','NOTP is “no one-time-password” login — customers verify identity with a single tap in WhatsApp instead of typing an SMS code.'],
+    ['Is it secure?','Yes. Verification is bound to the user’s own WhatsApp number, making it resistant to phishing and SIM-swap-style fraud.'],
+    ['How much can we save?','Most teams cut per-verification cost by up to 90% versus SMS OTP, while improving completion rates.'],
+    ['How do we add it?','Integrate with a lightweight SDK and a few lines of code on web or mobile — no overhaul of your auth stack required.'],
+  ],
+  faqTitle:'NOTP questions',
+  ctaTitle:'Make login effortless', ctaSub:'See how one-tap WhatsApp verification lifts conversion and cuts cost.'
+};
+</script>
+<script src="productpage.js"></script>
+<script src="components.js"></script>
+</body>
+</html>

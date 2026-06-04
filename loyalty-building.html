@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loyalty Building — SuperHippo</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+</head>
+<body data-page="use-cases">
+<main id="ucRoot"></main>
+<script>
+window.UC = {
+  icon:'solar:medal-ribbons-star-bold', category:'Loyalty Building', accent:'var(--amber-deep)', wash:'var(--wash-amber)',
+  title:'Turn one-time buyers into <span style="color:var(--amber-deep)">lifelong advocates</span>',
+  sub:'Loyalty isn\'t built with a card — it\'s built with every conversation. SuperHippo helps you reward, recognise and delight your best customers automatically, at every stage of their journey.',
+  heroMock:`<div class="mock" style="max-width:360px;width:100%"><div class="mock-bar"><iconify-icon icon="solar:medal-ribbons-star-bold" style="color:var(--amber-deep)"></iconify-icon><span class="mock-title" style="margin-left:0">Loyalty dashboard</span></div><div style="padding:20px;display:grid;gap:12px"><div style="background:linear-gradient(135deg,#DB9122,#B5760F);border-radius:14px;padding:18px;color:#fff"><div style="font-size:12px;opacity:.8;margin-bottom:4px">Gold member · Maya Anand</div><div style="font-family:var(--display);font-weight:800;font-size:28px;letter-spacing:-.02em">2,840 pts</div><div style="font-size:12px;opacity:.8;margin-top:4px">160 pts until Platinum</div><div style="height:6px;background:rgba(255,255,255,.25);border-radius:999px;margin-top:10px;overflow:hidden"><div style="height:100%;width:78%;background:#fff;border-radius:999px"></div></div></div><div style="display:flex;gap:10px"><div style="flex:1;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px;text-align:center"><div style="font-weight:800;color:var(--ink);font-size:18px">+28%</div><div style="font-size:11px;color:var(--muted)">repeat rate</div></div><div style="flex:1;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px;text-align:center"><div style="font-weight:800;color:#15803D;font-size:18px">3.4×</div><div style="font-size:11px;color:var(--muted)">LTV vs new</div></div></div></div></div>`,
+  stats:[['+28%','repeat purchase rate'],['3.4×','higher LTV vs non-loyal'],['20%','increase in customer lifetime value'],['71%','retention improvement in 3 months']],
+  offeringsEyebrow:'Build real loyalty', offeringsTitle:'Reward, recognise and retain your best customers',
+  offerings:[
+    {icon:'solar:medal-ribbons-star-bold',color:'var(--amber-deep)',wash:'var(--wash-amber)',title:'Points and rewards automation',body:'Automatically award points for purchases, referrals, reviews and engagement — then notify customers in real time via WhatsApp.',tags:['Event-based points','Real-time notifications','Tier progression']},
+    {icon:'solar:gift-bold',color:'#8A38F5',wash:'var(--wash-lilac)',title:'Personalised rewards',body:'Send birthday offers, anniversary rewards and milestone gifts automatically — making every loyal customer feel truly valued.',tags:['Birthday automation','Milestone rewards','Personalised offers']},
+    {icon:'solar:users-group-rounded-bold',color:'#16449B',wash:'var(--wash-blue)',title:'Referral programs',body:'Turn happy customers into growth engines. Automate referral invitations, track shares and reward both sender and recipient.',tags:['Automated invites','Reward both sides','Real-time tracking']},
+  ],
+  deepDives:[
+    {chip:'Tier progression', title:'Make loyalty a game worth playing', body:'Tiered programs create clear aspirational goals. SuperHippo tracks every customer\'s progress and sends timely nudges as they approach the next tier.',
+     bullets:['Bronze, Silver, Gold, Platinum — or your own tiers','Auto-notify customers when they\'re close to levelling up','Unlock exclusive rewards per tier automatically'],
+     mock:`<div class="mock"><div class="mock-bar"><iconify-icon icon="solar:medal-ribbons-star-bold" style="color:var(--amber-deep)"></iconify-icon><span class="mock-title" style="margin-left:0">Tier progress · Maya</span></div><div style="padding:22px"><div style="display:flex;flex-direction:column;gap:12px"><div style="display:flex;align-items:center;gap:12px"><div style="width:40px;height:40px;border-radius:50%;background:#CD7F32;color:#fff;display:grid;place-items:center;font-weight:700;font-size:12px">🥉</div><div style="flex:1"><div style="font-weight:600;color:var(--ink)">Bronze</div><div style="height:6px;background:var(--line);border-radius:999px;margin-top:4px;overflow:hidden"><div style="height:100%;width:100%;background:linear-gradient(90deg,#CD7F32,#C8A040)"></div></div></div><span class="tag" style="background:var(--paper);border:1px solid var(--line);color:var(--muted)">✓ Achieved</span></div><div style="display:flex;align-items:center;gap:12px"><div style="width:40px;height:40px;border-radius:50%;background:#DB9122;color:#fff;display:grid;place-items:center;font-weight:700">🥇</div><div style="flex:1"><div style="font-weight:600;color:var(--ink)">Gold · current</div><div style="height:6px;background:var(--line);border-radius:999px;margin-top:4px;overflow:hidden"><div style="height:100%;width:78%;background:linear-gradient(90deg,#DB9122,#F0B864)"></div></div></div><span class="tag" style="background:var(--wash-amber);color:var(--amber-deep)">2,840 pts</span></div><div style="display:flex;align-items:center;gap:12px;opacity:.5"><div style="width:40px;height:40px;border-radius:50%;background:#B0B7C0;color:#fff;display:grid;place-items:center;font-weight:700">💎</div><div style="flex:1"><div style="font-weight:600;color:var(--ink)">Platinum</div><div style="height:6px;background:var(--line);border-radius:999px;margin-top:4px"></div></div><span class="tag" style="background:var(--paper);border:1px solid var(--line);color:var(--muted)">160 pts to go</span></div></div></div></div>`},
+    {chip:'Referral automation', flip:true, color:'#16449B', wash:'var(--wash-blue)', title:'Your best customers become your best marketers', body:'A satisfied customer who refers a friend is worth 16% more in lifetime value than a non-referred customer. SuperHippo automates the entire referral loop.',
+     bullets:['Auto-send referral invite after 3rd purchase','Unique tracking links per customer','Reward sender and recipient automatically on conversion'],
+     mock:`<div class="mock"><div class="mock-bar"><iconify-icon icon="ph:whatsapp-logo-fill" style="color:#25D366"></iconify-icon><span class="mock-title" style="margin-left:0">Referral invite · WhatsApp</span></div><div style="padding:20px;background:#E5DDD5;display:flex;flex-direction:column;gap:10px"><div style="background:#fff;border-radius:10px;padding:12px 14px;font-size:13px;color:var(--ink-2);max-width:92%;box-shadow:0 1px 1px rgba(0,0,0,.06)">🎉 Maya, as a Gold member you can now invite friends and earn 500 points each time they make their first purchase!<br><br>Share your link: <span style="color:var(--blue);text-decoration:underline">hippo.ai/ref/maya123</span></div><div style="background:#DCF8C6;border-radius:10px;padding:10px 12px;font-size:13px;color:var(--ink-2);max-width:60%;align-self:flex-end;box-shadow:0 1px 1px rgba(0,0,0,.06)">Shared with 3 friends!</div><div style="background:#fff;border-radius:10px;padding:10px 12px;font-size:13px;color:var(--amber-deep);font-weight:600;max-width:80%;box-shadow:0 1px 1px rgba(0,0,0,.06)">⭐ +1,500 points added — you're almost Platinum!</div></div></div>`},
+  ],
+  ctaTitle:'Build loyalty that actually lasts', ctaSub:'See how SuperHippo turns post-purchase moments into long-term customer relationships.'
+};
+</script>
+<script src="uctemplate.js"></script>
+<script src="components.js"></script>
+</body>
+</html>

@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SuperHippo — AI-first customer engagement platform</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+</head>
+<body data-page="home">
+
+<template id="__bundler_thumbnail" data-bg-color="#0B1726">
+  <svg viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg">
+    <rect width="1200" height="800" fill="#0B1726"/>
+    <g transform="translate(420,250) scale(14)">
+      <path fill="#fff" d="M 0.015 9.951 C -0.085 9.296 0.334 8.604 1.017 8.306 C 1.497 8.087 2.041 8.06 2.539 8.23 C 3.856 8.674 5.021 7.927 5.191 6.544 C 5.286 5.767 4.814 4.84 4.068 4.487 C 3.476 4.222 2.871 3.986 2.255 3.782 C 1.243 3.429 0.826 2.649 1.118 1.597 C 1.467 0.341 2.589 -0.053 3.608 0.006 C 3.685 0.006 3.766 0.109 3.829 0.178 C 4.34 0.743 4.831 1.327 5.362 1.87 C 5.575 2.087 5.867 2.232 6.138 2.383 C 6.543 2.603 7.013 2.661 7.458 2.548 C 8.252 2.381 8.6 2.603 8.897 3.371 C 8.912 3.41 8.931 3.449 8.969 3.541 C 9.132 2.953 9.467 2.618 10.017 2.537 C 10.347 2.489 10.723 2.525 10.889 2.811 C 11.054 3.097 10.904 3.456 10.685 3.704 C 10.503 3.91 10.257 4.057 10.031 4.234 C 10.122 4.29 10.264 4.38 10.406 4.469 C 12.242 5.561 14.216 6.107 16.355 5.939 C 17.218 5.87 18.077 5.738 18.94 5.646 C 20.835 5.437 22.499 5.994 23.894 7.311 C 24.941 8.301 25.544 9.535 25.781 10.971 C 25.98 12.188 25.92 13.399 25.84 14.615 C 25.81 15.064 25.776 15.511 25.741 15.99 C 25.348 15.848 25.23 15.52 25.079 15.14 C 24.546 17.098 24.314 19.126 24.391 21.155 L 21.291 21.155 C 21.151 20.432 21.018 19.719 20.872 19.009 C 20.82 18.756 20.729 18.513 20.67 18.263 C 20.633 18.107 20.562 18.056 20.402 18.077 C 19.073 18.256 17.821 17.997 16.615 17.347 C 15.984 18.538 15.713 19.826 15.521 21.156 L 12.467 21.156 C 12.467 21.032 12.467 20.907 12.467 20.783 C 12.49 19.225 12.269 17.71 11.663 16.268 C 10.9 14.456 9.629 13.095 8.007 12.037 C 6.804 11.24 5.482 10.645 4.092 10.274 C 2.92 9.971 1.707 9.861 0.5 9.949 C 0.363 9.958 0.227 9.964 0.089 9.969 C 0.064 9.966 0.039 9.961 0.015 9.951 Z"/>
+    </g>
+    <text x="600" y="600" font-family="system-ui,sans-serif" font-size="58" font-weight="800" fill="#fff" text-anchor="middle" letter-spacing="-1">SuperHippo</text>
+  </svg>
+</template>
+
+<!-- ============ HERO ============ -->
+<section class="bg-paper" style="overflow:hidden">
+  <div class="wrap-wide" style="padding-top:70px;padding-bottom:80px">
+    <div class="split" style="gap:56px;align-items:center">
+      <div class="reveal">
+        <span class="chip" style="margin-bottom:22px"><iconify-icon icon="solar:magic-stars-bold"></iconify-icon> Now with human-like AI voice agents</span>
+        <h1 class="display">Customer conversations, <span style="color:var(--blue)">handled by AI.</span></h1>
+        <p class="lede measure-wide" style="margin-top:24px">Voice agents, live chat, ticketing and automation — one platform that listens, understands and replies naturally, so no call or message is ever missed.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:32px">
+          <a class="btn btn-blue btn-lg" href="#" data-demo>Request a demo</a>
+          <a class="btn btn-ghost btn-lg" href="ai-voice-agent.html">Explore the platform <iconify-icon icon="ph:arrow-right"></iconify-icon></a>
+        </div>
+        <p class="muted" style="margin-top:16px;font-size:14px;display:flex;align-items:center;gap:8px"><iconify-icon icon="ph:check-circle-fill" style="color:var(--teal-deep);font-size:17px"></iconify-icon> No credit card required · Live in minutes</p>
+      </div>
+
+      <!-- hero composed visual -->
+      <div class="reveal reveal-d2" style="position:relative;min-height:440px">
+        <!-- voice call card -->
+        <div class="mock" style="max-width:380px;margin-left:auto">
+          <div class="mock-bar"><span class="mock-dot" style="background:#FF5F57"></span><span class="mock-dot" style="background:#FEBC2E"></span><span class="mock-dot" style="background:#28C840"></span><span class="mock-title">Live call · AI Voice Agent</span></div>
+          <div style="padding:22px">
+            <div style="display:flex;align-items:center;gap:13px">
+              <div style="width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#2F9CC0,#16449B);display:grid;place-items:center;color:#fff;font-weight:700">RA</div>
+              <div style="flex:1"><div style="font-weight:700;color:var(--ink);font-size:15px">Riya Anand</div><div style="font-size:12.5px;color:var(--muted)">Inbound · Booking enquiry</div></div>
+              <span class="tag" style="background:#E4F6EA;color:#15803D"><span style="width:7px;height:7px;border-radius:50%;background:#22C55E"></span> 02:14</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;margin:20px 0;padding:14px;background:var(--wash-lilac);border-radius:14px;color:var(--ai)">
+              <iconify-icon icon="solar:soundwave-bold" style="font-size:22px"></iconify-icon>
+              <div class="waveform" style="flex:1">
+                <span style="height:40%;animation-delay:0s"></span><span style="height:80%;animation-delay:.1s"></span><span style="height:55%;animation-delay:.2s"></span><span style="height:100%;animation-delay:.3s"></span><span style="height:35%;animation-delay:.4s"></span><span style="height:70%;animation-delay:.5s"></span><span style="height:90%;animation-delay:.6s"></span><span style="height:45%;animation-delay:.7s"></span><span style="height:65%;animation-delay:.15s"></span><span style="height:85%;animation-delay:.25s"></span><span style="height:50%;animation-delay:.35s"></span><span style="height:75%;animation-delay:.45s"></span>
+              </div>
+            </div>
+            <div style="font-size:13px;color:var(--muted);margin-bottom:6px">Transcript</div>
+            <div class="bubble in" style="margin-bottom:8px">"Hi! I'd like to book a table for four this Friday at 8pm."</div>
+            <div class="bubble out" style="background:var(--ai)">"Of course — I've found a table for four at 8pm Friday. Shall I confirm it under Riya?"</div>
+          </div>
+        </div>
+        <!-- floating resolved chip -->
+        <div class="mock" style="position:absolute;left:-8px;bottom:-6px;max-width:230px;padding:16px 18px;box-shadow:var(--shadow-lg)">
+          <div style="display:flex;align-items:center;gap:10px">
+            <div style="width:38px;height:38px;border-radius:11px;background:var(--wash-teal);color:var(--teal-deep);display:grid;place-items:center;font-size:20px"><iconify-icon icon="solar:check-circle-bold"></iconify-icon></div>
+            <div><div style="font-weight:700;color:var(--ink);font-size:14px">Lead qualified</div><div style="font-size:12px;color:var(--muted)">Synced to CRM · 0.8s</div></div>
+          </div>
+        </div>
+        <!-- floating CSAT chip -->
+        <div class="mock" style="position:absolute;right:-6px;top:-14px;padding:14px 16px;box-shadow:var(--shadow-lg)">
+          <div style="font-size:12px;color:var(--muted);margin-bottom:2px">CSAT this week</div>
+          <div style="font-family:var(--display);font-weight:800;font-size:26px;color:var(--ink);letter-spacing:-.02em">97% <span style="color:#15803D;font-size:13px">↑ 4%</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TRUST MARQUEE ============ -->
+<section class="bg-paper" style="padding:14px 0 56px">
+  <div class="wrap center"><p class="muted" style="font-size:14.5px;font-weight:600;letter-spacing:.02em;margin-bottom:30px">Trusted by 30,000+ customer-service teams worldwide</p></div>
+  <div class="marquee">
+    <div class="marquee-track" id="logoTrack"></div>
+  </div>
+</section>
+
+<!-- ============ PLATFORM TABS ============ -->
+<section class="sec bg-white">
+  <div class="wrap-wide">
+    <div class="center reveal" style="margin-bottom:44px">
+      <span class="eyebrow">One platform</span>
+      <h2 class="h-xl" style="margin:14px auto 0;max-width:18ch">Everything you need to talk to customers</h2>
+      <p class="lede muted measure-wide" style="margin:18px auto 0">Six products, one shared inbox and one source of truth. Switch the tabs to see them in action.</p>
+    </div>
+
+    <div class="center reveal reveal-d1"><div class="ftabs" data-tabs="plat" style="justify-content:center;margin-bottom:40px">
+      <button class="ftab active" data-tab="voice"><iconify-icon icon="solar:phone-calling-rounded-bold"></iconify-icon> AI Voice Agent</button>
+      <button class="ftab" data-tab="auto"><iconify-icon icon="solar:routing-2-bold"></iconify-icon> Automation</button>
+      <button class="ftab" data-tab="chat"><iconify-icon icon="ph:chats-circle-fill"></iconify-icon> Chat Support</button>
+      <button class="ftab" data-tab="ticket"><iconify-icon icon="ph:ticket-fill"></iconify-icon> Ticketing</button>
+      <button class="ftab" data-tab="help"><iconify-icon icon="ph:book-open-text-fill"></iconify-icon> Help Center</button>
+      <button class="ftab" data-tab="notp"><iconify-icon icon="solar:shield-check-bold"></iconify-icon> NOTP</button>
+    </div></div>
+
+    <!-- VOICE -->
+    <div class="split active reveal" data-panel="voice" data-group="plat">
+      <div>
+        <span class="tag" style="background:var(--wash-lilac);color:var(--ai)">AI Voice Agent</span>
+        <h3 class="h-lg" style="margin:16px 0 14px">Human-like voice agents for every call</h3>
+        <p class="lede" style="margin-bottom:20px">Handle inbound and outbound calls with agents that understand context, qualify leads and route conversations automatically — in 30+ languages.</p>
+        <ul class="check-list" style="margin-bottom:24px">
+          <li><span class="ico"><iconify-icon icon="ph:check"></iconify-icon></span>Books, reschedules and confirms appointments live</li>
+          <li><span class="ico"><iconify-icon icon="ph:check"></iconify-icon></span>Captures intent and pushes structured records to your CRM</li>
+        </ul>
+        <a class="link-arrow" href="ai-voice-agent.html">Explore voice agents <iconify-icon icon="ph:arrow-right"></iconify-icon></a>
+      </div>
+      <div class="mock">
+        <div class="mock-bar"><iconify-icon icon="solar:phone-calling-rounded-bold" style="color:var(--ai)"></iconify-icon><span class="mock-title" style="margin-left:0">Voice console</span></div>
+        <div style="padding:22px;display:grid;gap:14px">
+          <div style="display:flex;gap:12px">
+            <div style="flex:1;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px"><div style="font-size:12px;color:var(--muted)">Calls today</div><div class="stat-num" style="font-size:30px">1,284</div></div>
+            <div style="flex:1;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px"><div style="font-size:12px;color:var(--muted)">Avg handle</div><div class="stat-num" style="font-size:30px">48s</div></div>
+            <div style="flex:1;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px"><div style="font-size:12px;color:var(--muted)">Resolved</div><div class="stat-num" style="font-size:30px;color:var(--teal-deep)">92%</div></div>
+          </div>
+          <div style="border:1px solid var(--line-2);border-radius:12px;overflow:hidden">
+            
+            <div style="display:flex;align-items:center;gap:11px;padding:13px 15px;border-bottom:1px solid var(--line-2)"><span class="tag" style="background:#E4F6EA;color:#15803D">Inbound</span><span style="font-weight:600;color:var(--ink);font-size:14px">Booking enquiry</span><span style="margin-left:auto;font-size:12.5px;color:var(--muted)">Riya A. · 0:48</span></div>
+            <div style="display:flex;align-items:center;gap:11px;padding:13px 15px;border-bottom:1px solid var(--line-2)"><span class="tag" style="background:var(--wash-amber);color:var(--amber-deep)">Outbound</span><span style="font-weight:600;color:var(--ink);font-size:14px">Payment reminder</span><span style="margin-left:auto;font-size:12.5px;color:var(--muted)">Auto · 1:12</span></div>
+            <div style="display:flex;align-items:center;gap:11px;padding:13px 15px"><span class="tag" style="background:var(--wash-lilac);color:var(--ai)">Inbound</span><span style="font-weight:600;color:var(--ink);font-size:14px">Order status</span><span style="margin-left:auto;font-size:12.5px;color:var(--muted)">Sam K. · 0:33</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- AUTOMATION -->
+    <div class="split reveal" data-panel="auto" data-group="plat">
+      <div>
+        <span class="tag" style="background:var(--wash-teal);color:var(--teal-deep)">Automation</span>
+        <h3 class="h-lg" style="margin:16px 0 14px">Automate every customer journey</h3>
+        <p class="lede" style="margin-bottom:20px">Build no-code workflows that trigger on behavior — onboarding, abandoned carts, renewals and re-engagement, across chat, email, WhatsApp and push.</p>
+        <ul class="check-list" style="margin-bottom:24px">
+          <li><span class="ico"><iconify-icon icon="ph:check"></iconify-icon></span>Visual builder with branching, delays and conditions</li>
+          <li><span class="ico"><iconify-icon icon="ph:check"></iconify-icon></span>Measure every step with built-in analytics</li>
+        </ul>
+        <a class="link-arrow" href="engagement-automation.html">Explore automation <iconify-icon icon="ph:arrow-right"></iconify-icon></a>
+      </div>
+      <div class="mock">
+        <div class="mock-bar"><iconify-icon icon="solar:routing-2-bold" style="color:var(--teal-deep)"></iconify-icon><span class="mock-title" style="margin-left:0">Journey builder</span></div>
+        <div style="padding:26px 22px;display:flex;flex-direction:column;align-items:center;gap:0">
+          <div class="flow-node" style="background:var(--wash-teal);color:var(--teal-deep)"><iconify-icon icon="solar:flag-bold"></iconify-icon> Cart abandoned</div>
+          <div class="flow-line"></div>
+          <div class="flow-node" style="background:#fff;border:1.5px solid var(--line)"><iconify-icon icon="ph:clock" style="color:var(--muted)"></iconify-icon> Wait 1 hour</div>
+          <div class="flow-line"></div>
+          <div style="display:flex;gap:14px;width:100%;justify-content:center">
+            <div class="flow-node" style="background:#E4F6EA;color:#15803D"><iconify-icon icon="ph:whatsapp-logo-fill"></iconify-icon> WhatsApp nudge</div>
+            <div class="flow-node" style="background:var(--wash-blue);color:var(--blue)"><iconify-icon icon="ph:envelope-simple-fill"></iconify-icon> Email offer</div>
+          </div>
+          <div class="flow-line"></div>
+          <div class="flow-node" style="background:var(--ink);color:#fff"><iconify-icon icon="solar:cart-check-bold"></iconify-icon> Recovered · 31%</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHAT -->
+    <div class="split reveal" data-panel="chat" data-group="plat">
+      <div>
+        <span class="tag" style="background:var(--wash-blue);color:var(--blue)">Chat Support</span>
+        <h3 class="h-lg" style="margin:16px 0 14px">Instant conversations, seamless support</h3>
+        <p class="lede" style="margin-bottom:20px">Resolve queries faster with AI-assisted live chat across web, app and social — one shared inbox for your whole team.</p>
+        <ul class="check-list" style="margin-bottom:24px">
+          <li><span class="ico"><iconify-icon icon="ph:check"></iconify-icon></span>AI drafts replies and suggests saved answers</li>
+          <li><span class="ico"><iconify-icon icon="ph:check"></iconify-icon></span>Seamless bot-to-human handover</li>
+        </ul>
+        <a class="link-arrow" href="conversational-support.html">Explore chat support <iconify-icon icon="ph:arrow-right"></iconify-icon></a>
+      </div>
+      <div class="mock">
+        <div class="mock-bar"><iconify-icon icon="ph:chats-circle-fill" style="color:var(--blue)"></iconify-icon><span class="mock-title" style="margin-left:0">Shared inbox</span></div>
+        <div style="padding:22px;background:var(--paper)">
+          <div class="bubble in" style="margin-bottom:10px">Hey — my order hasn't shipped yet, can you help?</div>
+          <div class="bubble out" style="margin-bottom:10px">Hi Maya! I can see order #4821 — it ships today and arrives Thursday. 📦</div>
+          <div class="bubble in" style="margin-bottom:10px">Amazing, thank you!</div>
+          <div style="display:flex;align-items:center;gap:8px;margin-top:14px;background:#fff;border:1px solid var(--line-2);border-radius:12px;padding:11px 14px">
+            <iconify-icon icon="solar:magic-stars-bold" style="color:var(--ai);font-size:18px"></iconify-icon>
+            <span style="font-size:13.5px;color:var(--muted)">AI suggested · "You're welcome! Anything else?"</span>
+            <span class="tag" style="margin-left:auto;background:var(--wash-lilac);color:var(--ai)">Send</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TICKETING -->
+    <div class="split reveal" data-panel="ticket" data-group="plat">
+      <div>
+        <span class="tag" style="background:var(--wash-amber);color:var(--amber-deep)">Ticketing</span>
+        <h3 class="h-lg" style="margin:16px 0 14px">Organize, track and resolve faster</h3>
+        <p class="lede" style="margin-bottom:20px">Every query becomes a trackable ticket with status, owner and SLA — so nothing slips through the cracks.</p>
+        <ul class="check-list" style="margin-bottom:24px">
+          <li><span class="ico"><iconify-icon icon="ph:check"></iconify-icon></span>Auto-assign and prioritize by intent</li>
+          <li><span class="ico"><iconify-icon icon="ph:check"></iconify-icon></span>SLA timers and escalation rules</li>
+        </ul>
+        <a class="link-arrow" href="ticketing.html">Explore ticketing <iconify-icon icon="ph:arrow-right"></iconify-icon></a>
+      </div>
+      <div class="mock">
+        <div class="mock-bar"><iconify-icon icon="ph:ticket-fill" style="color:var(--amber-deep)"></iconify-icon><span class="mock-title" style="margin-left:0">Ticket queue</span></div>
+        <div style="padding:8px 0">
+          <div class="trow"><span class="tag" style="background:#E4F6EA;color:#15803D">Open</span><span class="tt">Refund not received</span><span class="tm">#3201 · Priya</span></div>
+          <div class="trow"><span class="tag" style="background:var(--wash-blue);color:var(--blue)">New</span><span class="tt">App login issue</span><span class="tm">#3202 · Unassigned</span></div>
+          <div class="trow"><span class="tag" style="background:var(--wash-amber);color:var(--amber-deep)">Pending</span><span class="tt">Change delivery address</span><span class="tm">#3203 · Arjun</span></div>
+          <div class="trow"><span class="tag" style="background:#F1F2F4;color:var(--muted)">Closed</span><span class="tt">Invoice copy request</span><span class="tm">#3198 · Sam</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HELP -->
+    <div class="split reveal" data-panel="help" data-group="plat">
+      <div>
+        <span class="tag" style="background:var(--wash-blue);color:var(--blue)">Help Center</span>
+        <h3 class="h-lg" style="margin:16px 0 14px">Empower customers with self-service</h3>
+        <p class="lede" style="margin-bottom:20px">Reduce support load with a smart, searchable knowledge base that surfaces answers instantly — inside chat or on the web.</p>
+        <ul class="check-list" style="margin-bottom:24px">
+          <li><span class="ico"><iconify-icon icon="ph:check"></iconify-icon></span>AI search that answers in the customer's words</li>
+          <li><span class="ico"><iconify-icon icon="ph:check"></iconify-icon></span>Article suggestions surfaced inside chat</li>
+        </ul>
+        <a class="link-arrow" href="conversational-support.html#help">Explore help center <iconify-icon icon="ph:arrow-right"></iconify-icon></a>
+      </div>
+      <div class="mock">
+        <div class="mock-bar"><iconify-icon icon="ph:book-open-text-fill" style="color:var(--blue)"></iconify-icon><span class="mock-title" style="margin-left:0">Knowledge base</span></div>
+        <div style="padding:22px">
+          <div style="display:flex;align-items:center;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 15px;margin-bottom:16px"><iconify-icon icon="ph:magnifying-glass" style="color:var(--muted);font-size:18px"></iconify-icon><span style="color:var(--muted);font-size:14px">How do I reset my password?</span></div>
+          <div class="kb"><iconify-icon icon="ph:file-text"></iconify-icon> Getting started with SuperHippo</div>
+          <div class="kb"><iconify-icon icon="ph:file-text"></iconify-icon> Resetting your account password</div>
+          <div class="kb"><iconify-icon icon="ph:file-text"></iconify-icon> Managing team permissions</div>
+          <div class="kb"><iconify-icon icon="ph:file-text"></iconify-icon> Connecting WhatsApp Business</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- NOTP -->
+    <div class="split reveal" data-panel="notp" data-group="plat">
+      <div>
+        <span class="tag" style="background:#E4F6EA;color:#15803D">NOTP</span>
+        <h3 class="h-lg" style="margin:16px 0 14px">Login via WhatsApp. No OTPs. No friction.</h3>
+        <p class="lede" style="margin-bottom:20px">Let users authenticate with one tap on WhatsApp — no codes, no passwords. Higher conversion, lower SMS cost.</p>
+        <ul class="check-list" style="margin-bottom:24px">
+          <li><span class="ico"><iconify-icon icon="ph:check"></iconify-icon></span>One-tap verification, instantly</li>
+          <li><span class="ico"><iconify-icon icon="ph:check"></iconify-icon></span>Cut SMS OTP costs by up to 90%</li>
+        </ul>
+        <a class="link-arrow" href="notp.html">Explore NOTP <iconify-icon icon="ph:arrow-right"></iconify-icon></a>
+      </div>
+      <div style="display:grid;place-items:center">
+        <div class="phone" style="width:248px">
+          <div class="phone-screen" style="min-height:380px;background:#E5DDD5;display:flex;flex-direction:column">
+            <div style="background:#075E54;color:#fff;padding:30px 16px 14px;display:flex;align-items:center;gap:10px"><iconify-icon icon="ph:whatsapp-logo-fill" style="font-size:24px"></iconify-icon><div><div style="font-weight:700;font-size:14px">SuperHippo</div><div style="font-size:11px;opacity:.8">Business · online</div></div></div>
+            <div style="flex:1;padding:18px 14px;display:flex;flex-direction:column;gap:10px">
+              <div style="background:#fff;border-radius:10px;padding:11px 13px;font-size:13px;color:var(--ink-2);max-width:88%;box-shadow:0 1px 1px rgba(0,0,0,.06)">Tap below to securely sign in to your account.</div>
+              <div style="background:#DCF8C6;border-radius:10px;padding:11px 13px;font-size:13px;color:var(--ink-2);max-width:88%;align-self:flex-end;box-shadow:0 1px 1px rgba(0,0,0,.06)">✓ Verify my login</div>
+              <div style="background:#fff;border-radius:10px;padding:11px 13px;font-size:13px;color:#15803D;font-weight:600;max-width:88%;box-shadow:0 1px 1px rgba(0,0,0,.06)"><iconify-icon icon="solar:shield-check-bold"></iconify-icon> You're signed in — welcome back!</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VOICE SPOTLIGHT (dark) ============ -->
+<section class="sec bg-ink" style="overflow:hidden">
+  <div class="wrap-wide">
+    <div class="split">
+      <div class="reveal">
+        <span class="eyebrow">AI Voice Agent</span>
+        <h2 class="h-xl" style="margin:14px 0 18px">An AI voice team that <span style="color:var(--teal)">never sleeps</span></h2>
+        <p class="lede" style="color:#A9B7C8;margin-bottom:26px">Never miss a call. Never lose a lead. SuperHippo answers, qualifies and routes thousands of conversations a day — so your team focuses on what matters.</p>
+        <ul class="check-list">
+          <li><span class="ico"><iconify-icon icon="ph:check"></iconify-icon></span>Inbound &amp; outbound calling at any scale</li>
+          <li><span class="ico"><iconify-icon icon="ph:check"></iconify-icon></span>Automatic lead qualification &amp; smart routing</li>
+          <li><span class="ico"><iconify-icon icon="ph:check"></iconify-icon></span>Native CRM &amp; tool integrations</li>
+          <li><span class="ico"><iconify-icon icon="ph:check"></iconify-icon></span>Multi-language, configurable tone &amp; pacing</li>
+        </ul>
+        <a class="btn btn-white btn-lg" href="ai-voice-agent.html" style="margin-top:30px">Meet your voice agent <iconify-icon icon="ph:arrow-right"></iconify-icon></a>
+      </div>
+      <div class="reveal reveal-d2 grid-2" style="gap:18px">
+        <div class="card" style="background:var(--ink-bg-2);border-color:var(--line-ink)"><div class="feature-ico" style="background:rgba(47,156,192,.16);color:#6FCBE3"><iconify-icon icon="solar:call-chat-rounded-bold"></iconify-icon></div><h4 class="h-sm" style="color:#fff;margin:16px 0 8px">Inbound &amp; outbound</h4><p style="color:#93A1B3;font-size:14.5px">Follow-ups, reminders and engagement without adding headcount.</p></div>
+        <div class="card" style="background:var(--ink-bg-2);border-color:var(--line-ink)"><div class="feature-ico" style="background:rgba(138,56,245,.18);color:#C29BFF"><iconify-icon icon="solar:headphones-round-bold"></iconify-icon></div><h4 class="h-sm" style="color:#fff;margin:16px 0 8px">Support automation</h4><p style="color:#93A1B3;font-size:14.5px">Resolve FAQs, refunds and order queries 24/7.</p></div>
+        <div class="card" style="background:var(--ink-bg-2);border-color:var(--line-ink)"><div class="feature-ico" style="background:rgba(219,145,34,.18);color:#F0B864"><iconify-icon icon="solar:calendar-bold"></iconify-icon></div><h4 class="h-sm" style="color:#fff;margin:16px 0 8px">Booking &amp; scheduling</h4><p style="color:#93A1B3;font-size:14.5px">Book, reschedule or cancel over voice with live availability.</p></div>
+        <div class="card" style="background:var(--ink-bg-2);border-color:var(--line-ink)"><div class="feature-ico" style="background:rgba(34,197,94,.16);color:#6EE7A8"><iconify-icon icon="solar:chart-2-bold"></iconify-icon></div><h4 class="h-sm" style="color:#fff;margin:16px 0 8px">Sales &amp; qualification</h4><p style="color:#93A1B3;font-size:14.5px">Capture details, score intent and route to the right rep.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STATS BAND ============ -->
+<section class="sec-sm bg-white">
+  <div class="wrap-wide">
+    <div class="grid-4 reveal" style="text-align:center">
+      <div><div class="stat-num">71%</div><p class="muted" style="margin-top:8px;font-size:15px">higher customer retention in 3 months</p></div>
+      <div><div class="stat-num">24/7</div><p class="muted" style="margin-top:8px;font-size:15px">always-on coverage across channels</p></div>
+      <div><div class="stat-num">30+</div><p class="muted" style="margin-top:8px;font-size:15px">languages spoken by voice agents</p></div>
+      <div><div class="stat-num">30k+</div><p class="muted" style="margin-top:8px;font-size:15px">teams powered by SuperHippo</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CORE OFFERINGS (alternating) ============ -->
+<section class="sec bg-paper">
+  <div class="wrap-wide">
+    <div class="center reveal" style="margin-bottom:56px">
+      <span class="eyebrow">Core offerings</span>
+      <h2 class="h-xl" style="margin:14px auto 0;max-width:20ch">Built for support, sales &amp; operations</h2>
+    </div>
+
+    <div class="split reveal" style="margin-bottom:64px">
+      <div><span class="chip" style="margin-bottom:16px">Unified inbox</span><h3 class="h-lg" style="margin-bottom:14px">Connect with customers across every channel</h3><p class="lede" style="margin-bottom:20px">One inbox for chat, voice, email and WhatsApp. Switch channels without losing context — and keep every reply consistent.</p><div style="display:flex;flex-wrap:wrap;gap:10px"><span class="tag" style="background:#fff;border:1px solid var(--line);color:var(--ink-2)">Real-time responses</span><span class="tag" style="background:#fff;border:1px solid var(--line);color:var(--ink-2)">Seamless switching</span><span class="tag" style="background:#fff;border:1px solid var(--line);color:var(--ink-2)">Faster support</span></div></div>
+      <div class="mock"><div class="mock-bar"><span class="mock-dot" style="background:#FF5F57"></span><span class="mock-dot" style="background:#FEBC2E"></span><span class="mock-dot" style="background:#28C840"></span></div><div style="display:grid;grid-template-columns:1fr 1.4fr;min-height:230px"><div style="border-right:1px solid var(--line-2);padding:14px"><div class="inb"><span class="dotc" style="background:#22C55E"></span>Maya · Chat</div><div class="inb active"><span class="dotc" style="background:var(--ai)"></span>Riya · Voice</div><div class="inb"><span class="dotc" style="background:#25D366"></span>Dev · WhatsApp</div><div class="inb"><span class="dotc" style="background:var(--blue)"></span>Lee · Email</div></div><div style="padding:16px;background:var(--paper)"><div class="bubble in" style="margin-bottom:8px;font-size:12.5px">Can I reschedule my call?</div><div class="bubble out" style="font-size:12.5px">Sure — does Thursday 3pm work?</div></div></div></div>
+    </div>
+
+    <div class="split reveal" style="direction:rtl">
+      <div style="direction:ltr"><span class="chip" style="margin-bottom:16px;background:var(--wash-teal);color:var(--teal-deep)">Smart automation</span><h3 class="h-lg" style="margin-bottom:14px">Automation that works for you</h3><p class="lede" style="margin-bottom:20px">Eliminate manual work with instant triggers and smart task handling. Set up once and let workflows run — across the entire customer lifecycle.</p><div style="display:flex;flex-wrap:wrap;gap:10px"><span class="tag" style="background:#fff;border:1px solid var(--line);color:var(--ink-2)">Instant triggers</span><span class="tag" style="background:#fff;border:1px solid var(--line);color:var(--ink-2)">No-code</span><span class="tag" style="background:#fff;border:1px solid var(--line);color:var(--ink-2)">+productivity</span></div></div>
+      <div class="mock" style="direction:ltr"><div class="mock-bar"><iconify-icon icon="solar:bolt-bold" style="color:var(--teal-deep)"></iconify-icon><span class="mock-title" style="margin-left:0">Automations · live</span></div><div style="padding:18px;display:grid;gap:12px"><div class="autorow"><iconify-icon icon="solar:user-plus-bold" style="color:var(--blue)"></iconify-icon><div><div style="font-weight:600;color:var(--ink);font-size:14px">Welcome new signups</div><div style="font-size:12px;color:var(--muted)">Triggered 412 times today</div></div><span class="tag" style="margin-left:auto;background:#E4F6EA;color:#15803D">On</span></div><div class="autorow"><iconify-icon icon="solar:cart-cross-bold" style="color:var(--amber-deep)"></iconify-icon><div><div style="font-weight:600;color:var(--ink);font-size:14px">Recover abandoned carts</div><div style="font-size:12px;color:var(--muted)">31% recovery rate</div></div><span class="tag" style="margin-left:auto;background:#E4F6EA;color:#15803D">On</span></div><div class="autorow"><iconify-icon icon="solar:bell-bold" style="color:var(--ai)"></iconify-icon><div><div style="font-weight:600;color:var(--ink);font-size:14px">Renewal reminders</div><div style="font-size:12px;color:var(--muted)">Sends 3 days before</div></div><span class="tag" style="margin-left:auto;background:#E4F6EA;color:#15803D">On</span></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INTEGRATIONS ============ -->
+<section class="sec bg-white">
+  <div class="wrap-wide">
+    <div class="center reveal" style="margin-bottom:44px"><span class="eyebrow">Integrations</span><h2 class="h-xl" style="margin:14px auto 0;max-width:18ch">Plays nicely with your stack</h2><p class="lede muted measure-wide" style="margin:16px auto 0">Connect the tools you already use — messaging, telephony, commerce and CRM.</p></div>
+    <div class="reveal" style="display:grid;grid-template-columns:repeat(5,1fr);gap:18px;max-width:920px;margin:0 auto" id="intGrid"></div>
+    <div class="center reveal" style="margin-top:40px"><a class="btn btn-ghost btn-lg" href="integrations.html">View all integrations <iconify-icon icon="ph:arrow-right"></iconify-icon></a></div>
+  </div>
+</section>
+
+<!-- ============ CASE STUDIES ============ -->
+<section class="sec bg-paper">
+  <div class="wrap-wide">
+    <div class="center reveal" style="margin-bottom:40px"><span class="eyebrow">Customer stories</span><h2 class="h-xl" style="margin:14px auto 0;max-width:22ch">Remarkable outcomes for teams of every size</h2></div>
+    <div class="center reveal reveal-d1"><div class="ftabs" data-tabs="cases" style="justify-content:center;margin-bottom:34px">
+      <button class="ftab active" data-tab="ent">Enterprise</button>
+      <button class="ftab" data-tab="mid">Mid-size</button>
+      <button class="ftab" data-tab="small">Small</button>
+    </div></div>
+    <div class="reveal reveal-d2">
+      <div class="case active" data-panel="ent" data-group="cases">
+        <blockquote class="casebq">"SuperHippo completely transformed how we handle customer calls and leads. The AI voice agent manages thousands of interactions daily, freeing our team for high-value deals."</blockquote>
+        <div class="caseby"><div class="caseav">AM</div><div><div class="casen">Arjun Mehta</div><div class="caser">Director of Operations · Global Logistics Firm</div></div></div>
+      </div>
+      <div class="case" data-panel="mid" data-group="cases">
+        <blockquote class="casebq">"Our response workflows are faster, cleaner and far more consistent. We finally have a support system that scales with demand instead of breaking under it."</blockquote>
+        <div class="caseby"><div class="caseav" style="background:linear-gradient(135deg,#DB9122,#B5760F)">PS</div><div><div class="casen">Priya Shah</div><div class="caser">CX Lead · Retail Operations Group</div></div></div>
+      </div>
+      <div class="case" data-panel="small" data-group="cases">
+        <blockquote class="casebq">"We started using SuperHippo to avoid missed calls. Within weeks it became the system we rely on for lead capture, follow-ups and smarter daily operations."</blockquote>
+        <div class="caseby"><div class="caseav" style="background:linear-gradient(135deg,#8A38F5,#6622C2)">RV</div><div><div class="casen">Rohit Verma</div><div class="caser">Founder · Service-Led Growth Studio</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="sec bg-white">
+  <div class="wrap-wide">
+    <div class="center reveal" style="margin-bottom:44px"><span class="eyebrow">What customers say</span><h2 class="h-xl" style="margin:14px auto 0">Loved by operators</h2></div>
+    <div class="grid-3 reveal" id="testGrid"></div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="sec bg-paper">
+  <div class="wrap" style="max-width:860px">
+    <div class="center reveal" style="margin-bottom:24px"><span class="eyebrow">FAQ</span><h2 class="h-xl" style="margin:14px auto 0">Questions, answered</h2></div>
+    <div class="reveal" id="faq"></div>
+  </div>
+</section>
+
+<!-- ============ FINAL CTA ============ -->
+<section class="sec bg-ink center" style="overflow:hidden">
+  <div class="wrap" style="position:relative;z-index:1">
+    <div class="reveal">
+      <span class="glyph" style="width:54px;height:46px;display:inline-block;margin-bottom:20px"></span>
+      <h2 class="display" style="max-width:18ch;margin:0 auto 18px;font-size:clamp(34px,5vw,58px)">Start automating your customer conversations today</h2>
+      <p class="lede" style="color:#A9B7C8;max-width:52ch;margin:0 auto 32px">Join thousands of businesses using SuperHippo to power customer communication, automation and AI voice — all from one platform.</p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="btn btn-white btn-lg" href="#" data-demo>Request a demo</a><a class="btn btn-ghost btn-lg" href="pricing.html" style="color:#fff;border-color:rgba(255,255,255,.25)">See pricing</a></div>
+    </div>
+  </div>
+</section>
+
+<script src="components.js"></script>
+<script>
+  // logo marquee
+  const logos = [['Tookan','ph:truck-bold'],['Jugnoo','ph:scooter-bold'],['Guidely','ph:compass-bold'],['Pedidos','ph:fork-knife-bold'],['Patio','ph:storefront-bold'],['FoodDrop','ph:bag-bold'],['Yelo','ph:shopping-cart-bold'],['AI Dialer','ph:phone-bold']];
+  const track = document.getElementById('logoTrack');
+  const set = logos.map(l=>`<span class="logo-item"><iconify-icon icon="${l[1]}"></iconify-icon>${l[0]}</span>`).join('');
+  track.innerHTML = set + set;
+
+  // integrations
+  const ints = [['WhatsApp','ph:whatsapp-logo-fill','#25D366'],['Shopify','ph:shopping-bag-fill','#95BF47'],['Twilio','ph:phone-call-fill','#F22F46'],['WordPress','ph:wordpress-logo-fill','#21759B'],['Wix','ph:globe-fill','#0C6EFC'],['Tookan','ph:truck-fill','#16449B'],['Plivo','ph:waveform-fill','#1B72BE'],['Jugnoo','ph:scooter-fill','#E4572E'],['Zapier','ph:lightning-fill','#FF4F00'],['Slack','ph:slack-logo-fill','#611f69']];
+  document.getElementById('intGrid').innerHTML = ints.map(i=>`<div class="card card-hover" style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:22px 12px;text-align:center"><div style="width:46px;height:46px;border-radius:12px;background:${i[2]}14;color:${i[2]};display:grid;place-items:center;font-size:24px"><iconify-icon icon="${i[1]}"></iconify-icon></div><span style="font-weight:600;color:var(--ink);font-size:13.5px">${i[0]}</span></div>`).join('');
+
+  // testimonials
+  const tests = [
+    ['Customer support is now truly 24/7.','We no longer worry about missed queries or delayed replies. The AI handles chats and calls seamlessly, even outside business hours.','D2C Brand','Founder',5],
+    ['We reduced response time from hours to seconds.','SuperHippo automated our order-status and complaint calls, lowering manual workload. Our team now focuses on complex cases.','Ecommerce Brand','Head of Operations',5],
+    ['Our lead conversion doubled within weeks.','With instant follow-ups and AI-driven qualification, we never miss a potential customer. It streamlined our entire sales process.','Real Estate Co.','Sales Manager',4],
+    ['Scheduling runs without bottlenecks.','The AI handles confirmations, reminders and reschedules automatically. Our team spends more time serving customers.','Healthcare Group','Operations Lead',5],
+    ['A support workflow that scales with demand.','SuperHippo helped us manage inbound spikes without hiring aggressively. Quality is consistent and follow-ups are on time.','Logistics Platform','CX Manager',5],
+    ['Setup was effortless and fast.','We were live in a single afternoon. The no-code builder meant our ops team owned it without engineering help.','SaaS Startup','Support Lead',5],
+  ];
+  document.getElementById('testGrid').innerHTML = tests.map(t=>`<div class="card card-hover"><div style="color:var(--amber);font-size:16px;letter-spacing:2px;margin-bottom:14px">${'★'.repeat(t[4])}<span style="color:var(--line)">${'★'.repeat(5-t[4])}</span></div><h4 class="h-sm" style="margin-bottom:10px">${t[0]}</h4><p style="font-size:14.5px;color:var(--body);margin-bottom:20px">${t[1]}</p><div style="display:flex;align-items:center;gap:11px;border-top:1px solid var(--line-2);padding-top:16px"><div style="width:38px;height:38px;border-radius:50%;background:var(--wash-blue);color:var(--blue);display:grid;place-items:center;font-weight:700;font-size:13px">${t[2].split(' ').map(w=>w[0]).join('').slice(0,2)}</div><div><div style="font-weight:600;color:var(--ink);font-size:13.5px">${t[2]}</div><div style="font-size:12.5px;color:var(--muted)">${t[3]}</div></div></div></div>`).join('');
+
+  // faq
+  const faqs = [
+    ['What is the SuperHippo AI Voice Agent?','SuperHippo AI Voice Agent is a no-code AI voice automation platform that helps businesses handle inbound and outbound calls using intelligent, human-like voice agents.'],
+    ['Does it support both inbound and outbound calls?','Yes. The platform is built for inbound call handling and outbound workflows such as reminders, lead follow-ups and campaign automation.'],
+    ['Can the AI integrate with our existing systems?','Yes. SuperHippo connects with CRMs, support platforms, order systems and custom APIs so data moves in and out of workflows in real time.'],
+    ['How do we set up call workflows?','Workflows are configured in a no-code interface where teams define prompts, branching logic, capture points, actions and escalation paths.'],
+    ['Can we monitor performance?','Yes. Review call outcomes, workload metrics, performance trends and operational activity from one centralized dashboard.'],
+    ['Is the AI voice realistic?','Yes. SuperHippo supports natural voice delivery with configurable tone, pacing and language for a genuinely human conversation.'],
+  ];
+  document.getElementById('faq').innerHTML = faqs.map(f=>`<div class="acc-item"><button class="acc-q">${f[0]}<iconify-icon icon="ph:plus"></iconify-icon></button><div class="acc-a"><div class="acc-a-inner">${f[1]}</div></div></div>`).join('');
+
+  // CTA logo — show white version of logo in dark sections
+  document.querySelectorAll('section.bg-ink .glyph').forEach(g=>{
+    g.innerHTML = '<img src="assets/logo.svg" alt="SuperHippo" height="36" style="display:block;filter:brightness(0) invert(1);opacity:.8">';
+  });
+</script>
+
+<style>
+/* page-local helpers */
+.flow-node { display:inline-flex; align-items:center; gap:8px; font-weight:600; font-size:13.5px; color:var(--ink); padding:11px 16px; border-radius:12px; box-shadow:var(--shadow-sm); background:#fff; }
+.flow-line { width:2px; height:22px; background:var(--line); }
+.trow { display:flex; align-items:center; gap:12px; padding:13px 20px; border-bottom:1px solid var(--line-2); }
+.trow:last-child { border-bottom:none; }
+.trow .tt { font-weight:600; color:var(--ink); font-size:14px; }
+.trow .tm { margin-left:auto; font-size:12.5px; color:var(--muted); }
+.kb { display:flex; align-items:center; gap:10px; padding:12px 4px; border-bottom:1px solid var(--line-2); font-size:14px; color:var(--ink-2); font-weight:500; }
+.kb:last-child { border-bottom:none; }
+.kb iconify-icon { color:var(--muted); font-size:18px; }
+.inb { display:flex; align-items:center; gap:9px; padding:11px 12px; font-size:13px; font-weight:500; color:var(--ink-2); border-radius:9px; }
+.inb.active { background:var(--wash-blue); color:var(--blue); }
+.dotc { width:8px; height:8px; border-radius:50%; flex:none; }
+.autorow { display:flex; align-items:center; gap:12px; padding:13px 15px; border:1px solid var(--line-2); border-radius:12px; }
+.autorow iconify-icon { font-size:22px; }
+.casebq { font-family:var(--display); font-weight:700; font-size:clamp(22px,3vw,34px); line-height:1.3; letter-spacing:-.02em; color:var(--ink); max-width:24ch; margin:0 auto; text-align:center; }
+.caseby { display:flex; align-items:center; gap:13px; justify-content:center; margin-top:30px; }
+.caseav { width:50px; height:50px; border-radius:50%; background:linear-gradient(135deg,#2F9CC0,#16449B); color:#fff; display:grid; place-items:center; font-weight:700; }
+.casen { font-weight:700; color:var(--ink); }
+.caser { font-size:13.5px; color:var(--muted); }
+.case { display:none; }
+.case.active { display:block; animation:fadeUp .45s ease; }
+</style>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Customer Engagement Automation — SuperHippo</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+<style>
+.flow-node { display:inline-flex; align-items:center; gap:8px; font-weight:600; font-size:13.5px; color:var(--ink); padding:11px 16px; border-radius:12px; box-shadow:var(--shadow-sm); background:#fff; }
+.flow-line { width:2px; height:20px; background:var(--line); }
+.autorow { display:flex; align-items:center; gap:12px; padding:13px 15px; border:1px solid var(--line-2); border-radius:12px; }
+.autorow iconify-icon { font-size:22px; }
+</style>
+</head>
+<body data-page="products">
+<main id="ppRoot"></main>
+<script>
+window.PAGE = {
+  icon:'solar:routing-2-bold', eyebrow:'Engagement Automation', accentVar:'var(--teal-deep)', washVar:'var(--wash-teal)',
+  title:'Streamline, automate &<br><span style="color:var(--teal-deep)">measure</span> every journey',
+  sub:'Build no-code workflows that trigger on behavior — onboarding, abandoned carts, renewals and re-engagement — across chat, email, WhatsApp and push.',
+  stats:[['31%','carts recovered'],['0','manual steps'],['5+','channels']],
+  heroMock:`<div class="mock" style="max-width:400px;width:100%"><div class="mock-bar"><iconify-icon icon="solar:routing-2-bold" style="color:var(--teal-deep)"></iconify-icon><span class="mock-title" style="margin-left:0">Journey builder</span></div><div style="padding:26px 22px;display:flex;flex-direction:column;align-items:center"><div class="flow-node" style="background:var(--wash-teal);color:var(--teal-deep)"><iconify-icon icon="solar:flag-bold"></iconify-icon> Cart abandoned</div><div class="flow-line"></div><div class="flow-node" style="border:1.5px solid var(--line)"><iconify-icon icon="ph:clock" style="color:var(--muted)"></iconify-icon> Wait 1 hour</div><div class="flow-line"></div><div style="display:flex;gap:14px"><div class="flow-node" style="background:#E4F6EA;color:#15803D"><iconify-icon icon="ph:whatsapp-logo-fill"></iconify-icon> WhatsApp</div><div class="flow-node" style="background:var(--wash-blue);color:var(--blue)"><iconify-icon icon="ph:envelope-simple-fill"></iconify-icon> Email</div></div><div class="flow-line"></div><div class="flow-node" style="background:var(--ink);color:#fff"><iconify-icon icon="solar:cart-check-bold"></iconify-icon> Recovered · 31%</div></div></div>`,
+  pillarsEyebrow:'Automate the busywork', pillarsTitle:'Workflows that run your customer lifecycle',
+  pillars:[
+    {icon:'solar:bolt-bold',color:'#1C6F92',wash:'var(--wash-teal)',title:'Instant action triggers',body:'Fire workflows on any event — sign-up, purchase, inactivity or a support outcome — in real time.'},
+    {icon:'solar:hand-stars-bold',color:'#8A38F5',wash:'var(--wash-lilac)',title:'No-code visual builder',body:'Drag-and-drop branching, delays and conditions. Your ops team owns it without engineering.'},
+    {icon:'solar:smartphone-bold',title:'Cross-channel delivery',body:'Reach customers on chat, email, WhatsApp and push — and switch channels mid-journey automatically.'},
+    {icon:'solar:user-id-bold',color:'#B5760F',wash:'var(--wash-amber)',title:'Personalized at scale',body:'Insert dynamic content and segment by behavior so every message feels one-to-one.'},
+    {icon:'solar:chart-2-bold',color:'#15803D',wash:'#E4F6EA',title:'Measure everything',body:'Track opens, clicks, conversions and revenue per workflow — then optimize with built-in analytics.'},
+    {icon:'solar:refresh-circle-bold',title:'Always-on re-engagement',body:'Win back churning customers with automated, perfectly-timed nudges that run in the background.'},
+  ],
+  deepDives:[
+    {chip:'Lifecycle journeys', title:'Set it once. Let it run.', body:'Map the entire customer lifecycle into automated journeys that adapt to each person’s behavior — no manual sends, ever.',
+     bullets:['Visual branching with delays and conditions','Live preview and A/B testing on every step','Goal tracking from trigger to conversion'],
+     mock:`<div class="mock"><div class="mock-bar"><iconify-icon icon="solar:bolt-bold" style="color:var(--teal-deep)"></iconify-icon><span class="mock-title" style="margin-left:0">Automations · live</span></div><div style="padding:18px;display:grid;gap:12px"><div class="autorow"><iconify-icon icon="solar:user-plus-bold" style="color:var(--blue)"></iconify-icon><div><div style="font-weight:600;color:var(--ink);font-size:14px">Welcome new signups</div><div style="font-size:12px;color:var(--muted)">Triggered 412 times today</div></div><span class="tag" style="margin-left:auto;background:#E4F6EA;color:#15803D">On</span></div><div class="autorow"><iconify-icon icon="solar:cart-cross-bold" style="color:var(--amber-deep)"></iconify-icon><div><div style="font-weight:600;color:var(--ink);font-size:14px">Recover abandoned carts</div><div style="font-size:12px;color:var(--muted)">31% recovery rate</div></div><span class="tag" style="margin-left:auto;background:#E4F6EA;color:#15803D">On</span></div><div class="autorow"><iconify-icon icon="solar:bell-bold" style="color:var(--ai)"></iconify-icon><div><div style="font-weight:600;color:var(--ink);font-size:14px">Renewal reminders</div><div style="font-size:12px;color:var(--muted)">Sends 3 days before</div></div><span class="tag" style="margin-left:auto;background:#E4F6EA;color:#15803D">On</span></div></div></div>`},
+    {chip:'Performance', flip:true, color:'#15803D', wash:'#E4F6EA', title:'Know what every workflow earns', body:'Built-in analytics tie each journey to real outcomes — so you double down on what converts and cut what doesn’t.',
+     bullets:['Revenue and conversion attribution per workflow','Funnel drop-off visibility at every step','Compare variants and ship the winner'],
+     mock:`<div class="mock"><div class="mock-bar"><iconify-icon icon="solar:chart-square-bold" style="color:#15803D"></iconify-icon><span class="mock-title" style="margin-left:0">Workflow analytics</span></div><div style="padding:22px"><div style="display:flex;gap:12px;margin-bottom:18px"><div style="flex:1;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px"><div style="font-size:12px;color:var(--muted)">Conversion</div><div class="stat-num" style="font-size:28px;color:#15803D">+24%</div></div><div style="flex:1;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px"><div style="font-size:12px;color:var(--muted)">Revenue</div><div class="stat-num" style="font-size:28px">$48k</div></div></div><div style="display:flex;align-items:flex-end;gap:8px;height:90px">${[40,62,55,80,72,95,88].map(h=>`<div style="flex:1;background:linear-gradient(180deg,#2F9CC0,#16449B);border-radius:5px 5px 0 0;height:${h}%"></div>`).join('')}</div></div></div>`},
+  ],
+  band:{eyebrow:'The payoff', title:'Less manual work, more momentum', items:[['31%','abandoned carts recovered'],['3x','faster campaign launches'],['+24%','lift in conversions'],['0','code required']]},
+  faqs:[
+    ['Do I need engineering to build workflows?','No. The visual no-code builder lets ops and marketing teams create, test and launch automations on their own.'],
+    ['Which channels can a workflow use?','Chat, email, WhatsApp and push — and a single journey can move a customer across channels automatically.'],
+    ['Can I A/B test journeys?','Yes. Test variants at any step, track results in built-in analytics and promote the winner with one click.'],
+    ['Does it connect to my data?','Workflows trigger on events from your product, CRM and order systems through native integrations and APIs.'],
+  ],
+  faqTitle:'Automation questions',
+  ctaTitle:'Automate every customer journey', ctaSub:'See how teams launch behavior-driven workflows in an afternoon — no code required.'
+};
+</script>
+<script src="productpage.js"></script>
+<script src="components.js"></script>
+</body>
+</html>

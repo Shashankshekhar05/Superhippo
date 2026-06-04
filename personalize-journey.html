@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Personalize Customer Journeys — SuperHippo</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+</head>
+<body data-page="use-cases">
+<main id="ucRoot"></main>
+<script>
+window.UC = {
+  icon:'solar:user-heart-rounded-bold', category:'Personalize Customer Journey', accent:'var(--blue)', wash:'var(--wash-blue)',
+  title:'Turn every customer into a segment of <span style="color:var(--blue)">one</span>',
+  sub:'Generic messages get ignored. SuperHippo lets you build trigger-based journeys that adapt to each customer\'s behavior, preferences and lifecycle stage — automatically, at any scale.',
+  heroMock:`<div class="mock" style="max-width:360px;width:100%"><div class="mock-bar"><iconify-icon icon="solar:user-heart-rounded-bold" style="color:var(--blue)"></iconify-icon><span class="mock-title" style="margin-left:0">Journey builder</span></div><div style="padding:20px;display:grid;gap:10px"><div style="background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px"><div style="font-size:12px;color:var(--muted);margin-bottom:8px">Customer segment · High-value</div><div style="display:flex;gap:8px;flex-wrap:wrap"><span class="tag" style="background:var(--wash-blue);color:var(--blue)">3+ orders</span><span class="tag" style="background:#E4F6EA;color:#15803D">LTV &gt;$500</span><span class="tag" style="background:var(--wash-lilac);color:var(--ai)">Mobile</span></div></div><div style="display:flex;gap:10px"><div style="flex:1;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px;text-align:center"><div style="font-weight:800;color:var(--ink);font-size:22px">+24%</div><div style="font-size:11px;color:var(--muted)">conversion lift</div></div><div style="flex:1;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px;text-align:center"><div style="font-weight:800;color:#15803D;font-size:22px">71%</div><div style="font-size:11px;color:var(--muted)">retention rate</div></div></div><div style="background:linear-gradient(135deg,#16449B,#2F9CC0);border-radius:12px;padding:14px;color:#fff;font-size:13.5px"><iconify-icon icon="solar:magic-stars-bold" style="margin-right:8px"></iconify-icon>AI segment recommendation: <b>re-engage 412 at-risk buyers</b></div></div></div>`,
+  stats:[['+24%','conversion rate uplift'],['71%','customer retention increase'],['3×','higher email click-through'],['0','manual segmentation required']],
+  offeringsEyebrow:'Personalisation at scale', offeringsTitle:'The right message, to the right person, at the right time',
+  offerings:[
+    {icon:'solar:funnel-bold',color:'var(--blue)',wash:'var(--wash-blue)',title:'Behavioral segmentation',body:'Automatically group customers by purchase history, browsing patterns, location and lifecycle stage — in real time.',tags:['RFM scoring','Dynamic segments','Auto-update']},
+    {icon:'solar:routing-2-bold',color:'#1C6F92',wash:'var(--wash-teal)',title:'Trigger-based journeys',body:'Fire personalised messages the moment a customer takes an action — signup, purchase, inactivity or milestone.',tags:['Event triggers','Multi-step flows','Branching logic']},
+    {icon:'solar:chart-2-bold',color:'#15803D',wash:'#E4F6EA',title:'Journey analytics',body:'Measure conversion, revenue and drop-off at every step so you can optimise each journey continuously.',tags:['Step-level metrics','Revenue attribution','A/B testing']},
+  ],
+  deepDives:[
+    {chip:'RFM segmentation', title:'Know who your best customers are — and act on it', body:'SuperHippo\'s RFM (Recency, Frequency, Monetary) engine automatically scores every customer so you can focus effort on the segments that matter most.',
+     bullets:['Auto-score customers by purchase recency, frequency and value','Build campaigns targeting champions, at-risk and lapsed buyers','Push segments to any connected CRM or campaign tool'],
+     mock:`<div class="mock"><div class="mock-bar"><iconify-icon icon="solar:users-group-rounded-bold" style="color:var(--blue)"></iconify-icon><span class="mock-title" style="margin-left:0">RFM segments · live</span></div><div style="padding:8px 0"><div style="display:flex;align-items:center;gap:12px;padding:13px 20px;border-bottom:1px solid var(--line-2)"><span class="tag" style="background:#E4F6EA;color:#15803D;white-space:nowrap">Champions</span><span style="font-weight:600;color:var(--ink);font-size:14px;flex:1">1,248 customers</span><span style="font-size:12.5px;color:var(--muted)">LTV avg $640</span></div><div style="display:flex;align-items:center;gap:12px;padding:13px 20px;border-bottom:1px solid var(--line-2)"><span class="tag" style="background:var(--wash-amber);color:var(--amber-deep);white-space:nowrap">At risk</span><span style="font-weight:600;color:var(--ink);font-size:14px;flex:1">412 customers</span><span style="font-size:12.5px;color:var(--muted)">Last order 60d ago</span></div><div style="display:flex;align-items:center;gap:12px;padding:13px 20px"><span class="tag" style="background:#F1F2F4;color:var(--muted);white-space:nowrap">Lapsed</span><span style="font-weight:600;color:var(--ink);font-size:14px;flex:1">831 customers</span><span style="font-size:12.5px;color:var(--muted)">Last order 90d+ ago</span></div></div></div>`},
+    {chip:'Dynamic content', flip:true, color:'#8A38F5', wash:'var(--wash-lilac)', title:'Messages that feel written just for them', body:'Inject first name, last product, loyalty tier, local weather — any data point you have — directly into every message, automatically.',
+     bullets:['Merge tags for any customer attribute','Product recommendations based on purchase history','Locale and language matching'],
+     mock:`<div class="mock"><div class="mock-bar"><iconify-icon icon="solar:magic-stars-bold" style="color:var(--ai)"></iconify-icon><span class="mock-title" style="margin-left:0">AI content preview</span></div><div style="padding:22px;background:var(--paper)"><div style="font-size:12px;color:var(--muted);margin-bottom:10px">Message for Champions segment</div><div class="bubble out" style="background:var(--blue);margin-bottom:10px;font-size:13px">Hi <b style="background:rgba(255,255,255,.2);padding:1px 5px;border-radius:4px">{{first_name}}</b>, as one of our top customers you get early access to the new collection. 🎉</div><div style="font-size:12px;color:var(--muted);margin-bottom:10px">Message for At-risk segment</div><div class="bubble out" style="background:var(--ai);font-size:13px">Hey <b style="background:rgba(255,255,255,.2);padding:1px 5px;border-radius:4px">{{first_name}}</b>, we miss you! Here's 15% off your next order — just for you.</div></div></div>`},
+  ],
+  ctaTitle:'Make every customer feel like your only customer', ctaSub:'See how SuperHippo turns behavioral data into personalised journeys that convert.'
+};
+</script>
+<script src="uctemplate.js"></script>
+<script src="components.js"></script>
+</body>
+</html>

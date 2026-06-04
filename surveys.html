@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Surveys — SuperHippo</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+</head>
+<body data-page="use-cases">
+<main id="ucRoot"></main>
+<script>
+window.UC = {
+  icon:'solar:clipboard-list-bold', category:'Surveys', accent:'var(--teal-deep)', wash:'var(--wash-teal)',
+  title:'Collect feedback <span style="color:var(--teal-deep)">inside the conversation</span>, not after it',
+  sub:'Traditional survey links get ignored. SuperHippo embeds CSAT, NPS and custom surveys right inside WhatsApp, chat and email — driving 3× higher response rates with zero friction.',
+  heroMock:`<div class="mock" style="max-width:360px;width:100%"><div class="mock-bar"><iconify-icon icon="solar:clipboard-list-bold" style="color:var(--teal-deep)"></iconify-icon><span class="mock-title" style="margin-left:0">Post-chat CSAT</span></div><div style="padding:20px;background:#E5DDD5;display:flex;flex-direction:column;gap:10px"><div style="background:#fff;border-radius:10px;padding:12px 14px;font-size:13px;color:var(--ink-2);max-width:90%;box-shadow:0 1px 1px rgba(0,0,0,.06)">Thanks for reaching out! How would you rate today's experience?<div style="display:flex;gap:8px;margin-top:10px"><span style="font-size:22px;cursor:pointer">😞</span><span style="font-size:22px;cursor:pointer">😐</span><span style="font-size:22px;cursor:pointer">😊</span><span style="font-size:22px;cursor:pointer">😄</span><span style="font-size:22px;cursor:pointer">🤩</span></div></div><div style="background:#DCF8C6;border-radius:10px;padding:10px 12px;font-size:22px;align-self:flex-end;box-shadow:0 1px 1px rgba(0,0,0,.06)">😄</div><div style="background:#fff;border-radius:10px;padding:10px 12px;font-size:13px;color:var(--teal-deep);font-weight:600;max-width:90%;box-shadow:0 1px 1px rgba(0,0,0,.06)"><iconify-icon icon="ph:check-circle-fill"></iconify-icon> Thanks for your feedback — we'll use it to improve!</div><div style="display:flex;gap:16px;margin-top:8px;padding:12px;background:#fff;border-radius:12px"><div style="text-align:center"><div style="font-weight:800;font-size:22px;color:var(--teal-deep)">94%</div><div style="font-size:11px;color:var(--muted)">CSAT</div></div><div style="text-align:center"><div style="font-weight:800;font-size:22px;color:var(--ink)">67</div><div style="font-size:11px;color:var(--muted)">NPS score</div></div><div style="text-align:center"><div style="font-weight:800;font-size:22px;color:#15803D">3×</div><div style="font-size:11px;color:var(--muted)">response rate</div></div></div></div></div>`,
+  stats:[['3×','higher response rate vs email links'],['94%','avg. CSAT when in-conversation'],['67','typical NPS uplift'],['0','survey tools to add']],
+  offeringsEyebrow:'Built-in feedback tools', offeringsTitle:'Hear from customers at every touchpoint',
+  offerings:[
+    {icon:'solar:star-bold',color:'var(--teal-deep)',wash:'var(--wash-teal)',title:'Post-chat CSAT',body:'Automatically send a quick satisfaction survey the moment a conversation closes — inside WhatsApp, chat or email.',tags:['Auto-triggered','Emoji ratings','Instant reporting']},
+    {icon:'solar:chart-square-bold',color:'#16449B',wash:'var(--wash-blue)',title:'NPS surveys',body:'Measure loyalty at scale with Net Promoter Score surveys sent at the right moment in the customer lifecycle.',tags:['Scheduled sends','Segment by score','Trend tracking']},
+    {icon:'solar:list-bold',color:'#B5760F',wash:'var(--wash-amber)',title:'Custom surveys',body:'Build multi-question surveys for product feedback, onboarding experience, event follow-ups or anything else.',tags:['Drag-and-drop builder','Conditional logic','Export responses']},
+  ],
+  deepDives:[
+    {chip:'In-conversation surveys', title:'The channel where customers actually respond', body:'Sending a survey link breaks the conversation. Embedding it inside WhatsApp or chat keeps the momentum — and triples your response rate.',
+     bullets:['Send CSAT immediately after ticket resolution','Embed NPS in post-purchase WhatsApp flow','Collect product feedback without leaving the chat'],
+     mock:`<div class="mock"><div class="mock-bar"><iconify-icon icon="solar:chart-square-bold" style="color:var(--teal-deep)"></iconify-icon><span class="mock-title" style="margin-left:0">Feedback analytics</span></div><div style="padding:22px"><div style="display:flex;gap:10px;margin-bottom:18px"><div style="flex:1;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px;text-align:center"><div style="font-weight:800;font-size:24px;color:var(--teal-deep)">94%</div><div style="font-size:11px;color:var(--muted)">CSAT</div></div><div style="flex:1;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px;text-align:center"><div style="font-weight:800;font-size:24px;color:var(--ink)">67</div><div style="font-size:11px;color:var(--muted)">NPS</div></div><div style="flex:1;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px;text-align:center"><div style="font-weight:800;font-size:24px;color:#15803D">72%</div><div style="font-size:11px;color:var(--muted)">Response</div></div></div><div style="display:flex;align-items:flex-end;gap:7px;height:70px">${[55,62,58,74,81,76,90].map(h=>`<div style="flex:1;background:linear-gradient(180deg,var(--teal-deep),#2F9CC0);border-radius:4px 4px 0 0;height:${h}%"></div>`).join('')}</div></div></div>`},
+    {chip:'Close the loop', flip:true, color:'#DC2626', wash:'#FEE2E2', title:'Route unhappy customers to support automatically', body:'A low CSAT or detractor NPS doesn\'t have to mean a lost customer. SuperHippo routes negative feedback directly to your team for immediate resolution.',
+     bullets:['Auto-escalate scores below threshold','Assign to senior agent for follow-up','Track resolution and re-survey after fix'],
+     mock:`<div class="mock"><div class="mock-bar"><iconify-icon icon="solar:routing-2-bold" style="color:#DC2626"></iconify-icon><span class="mock-title" style="margin-left:0">Escalation rule</span></div><div style="padding:22px;display:flex;flex-direction:column;gap:14px"><div style="display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid #FEE2E2;background:#FEE2E2;border-radius:12px"><iconify-icon icon="solar:star-bold" style="color:#DC2626;font-size:20px"></iconify-icon><div style="flex:1"><div style="font-weight:600;color:var(--ink);font-size:14px">CSAT ≤ 2 stars</div><div style="font-size:12px;color:var(--muted)">Trigger: escalate to senior agent</div></div></div><div style="display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line-2);border-radius:12px"><iconify-icon icon="ph:user-circle-bold" style="color:var(--blue);font-size:20px"></iconify-icon><div style="flex:1"><div style="font-weight:600;color:var(--ink);font-size:14px">Assign to: Team lead</div><div style="font-size:12px;color:var(--muted)">SLA: respond within 1 hour</div></div><span class="tag" style="background:#E4F6EA;color:#15803D">Active</span></div></div></div>`},
+  ],
+  ctaTitle:'Hear from every customer — not just the loud ones', ctaSub:'Set up your first in-conversation survey in minutes and start collecting feedback that drives real change.'
+};
+</script>
+<script src="uctemplate.js"></script>
+<script src="components.js"></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ticketing — SuperHippo</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+<style>
+.trow { display:flex; align-items:center; gap:12px; padding:13px 20px; border-bottom:1px solid var(--line-2); }
+.trow:last-child { border-bottom:none; }
+.trow .tt { font-weight:600; color:var(--ink); font-size:14px; }
+.trow .tm { margin-left:auto; font-size:12.5px; color:var(--muted); }
+.sla { display:flex; align-items:center; gap:10px; padding:13px 16px; border:1px solid var(--line-2); border-radius:12px; }
+</style>
+</head>
+<body data-page="products">
+<main id="ppRoot"></main>
+<script>
+window.PAGE = {
+  icon:'ph:ticket-fill', eyebrow:'Ticketing', accentVar:'var(--amber-deep)', washVar:'var(--wash-amber)',
+  title:'Organize, track &<br><span style="color:var(--amber-deep)">resolve faster</span>',
+  sub:'Every customer query becomes a trackable ticket with status, owner and SLA — so nothing slips through the cracks and every issue gets closed.',
+  stats:[['100%','tracked queries'],['-40%','resolution time'],['SLA','built in']],
+  heroMock:`<div class="mock" style="max-width:400px;width:100%"><div class="mock-bar"><iconify-icon icon="ph:ticket-fill" style="color:var(--amber-deep)"></iconify-icon><span class="mock-title" style="margin-left:0">Ticket queue</span></div><div style="padding:6px 0"><div class="trow"><span class="tag" style="background:#E4F6EA;color:#15803D">Open</span><span class="tt">Refund not received</span><span class="tm">#3201 · Priya</span></div><div class="trow"><span class="tag" style="background:var(--wash-blue);color:var(--blue)">New</span><span class="tt">App login issue</span><span class="tm">#3202 · Unassigned</span></div><div class="trow"><span class="tag" style="background:var(--wash-amber);color:var(--amber-deep)">Pending</span><span class="tt">Change delivery address</span><span class="tm">#3203 · Arjun</span></div><div class="trow"><span class="tag" style="background:var(--wash-lilac);color:var(--ai)">Assigned</span><span class="tt">Bulk order quote</span><span class="tm">#3204 · Sam</span></div><div class="trow"><span class="tag" style="background:#F1F2F4;color:var(--muted)">Closed</span><span class="tt">Invoice copy request</span><span class="tm">#3198 · Lee</span></div></div></div>`,
+  pillarsEyebrow:'A system, not a shoebox', pillarsTitle:'Everything you need to never drop an issue',
+  pillars:[
+    {icon:'solar:inbox-in-bold',title:'Auto-capture from any channel',body:'Chats, calls and emails become tickets automatically — no copy-paste, no lost threads.'},
+    {icon:'solar:routing-3-bold',color:'#8A38F5',wash:'var(--wash-lilac)',title:'Smart assignment & routing',body:'Route by intent, skill or workload so the right agent picks up every ticket the moment it lands.'},
+    {icon:'solar:alarm-bold',color:'#B5760F',wash:'var(--wash-amber)',title:'SLA timers & escalation',body:'Set response and resolution targets, then escalate automatically before anything breaches.'},
+    {icon:'solar:tag-horizontal-bold',color:'#1C6F92',wash:'var(--wash-teal)',title:'Statuses & priorities',body:'Open, New, Unassigned, Assigned, Pending, Closed — always know exactly where every ticket stands.'},
+    {icon:'solar:users-group-two-rounded-bold',title:'Team collaboration',body:'Internal notes, mentions and handoffs keep everyone aligned without leaving the ticket.'},
+    {icon:'solar:chart-square-bold',color:'#15803D',wash:'#E4F6EA',title:'Resolution analytics',body:'Track volume, first-response time and resolution rate to spot bottlenecks before they grow.'},
+  ],
+  deepDives:[
+    {chip:'Workflow', title:'From new to closed, automatically', body:'Tickets flow through a clear lifecycle with owners, priorities and timers — so your team always knows what to work on next.',
+     bullets:['Auto-assign by intent, skill or load','Priority and status at a glance','Full audit trail on every ticket'],
+     mock:`<div class="mock"><div class="mock-bar"><iconify-icon icon="solar:checklist-minimalistic-bold" style="color:var(--amber-deep)"></iconify-icon><span class="mock-title" style="margin-left:0">Ticket · #3201</span></div><div style="padding:22px"><div style="display:flex;gap:8px;margin-bottom:16px"><span class="tag" style="background:#E4F6EA;color:#15803D">Open</span><span class="tag" style="background:#FEE2E2;color:#DC2626">High priority</span></div><div style="font-weight:700;color:var(--ink);font-size:16px;margin-bottom:6px">Refund not received</div><p style="font-size:13.5px;color:var(--body);margin-bottom:16px">Customer was charged twice for order #4821 and is awaiting a refund.</p><div style="display:flex;flex-direction:column;gap:10px"><div class="sla"><iconify-icon icon="solar:user-circle-bold" style="color:var(--blue);font-size:20px"></iconify-icon><span style="font-size:13px;color:var(--ink-2)">Assigned to <b>Priya</b></span></div><div class="sla"><iconify-icon icon="solar:clock-circle-bold" style="color:var(--amber-deep);font-size:20px"></iconify-icon><span style="font-size:13px;color:var(--ink-2)">SLA: respond within <b>2h 14m</b></span></div></div></div></div>`},
+    {chip:'Insights', flip:true, color:'#15803D', wash:'#E4F6EA', title:'See where time really goes', body:'Resolution analytics surface the bottlenecks — which intents pile up, which agents are overloaded, where SLAs slip.',
+     bullets:['Volume and trends by status and channel','First-response and resolution time','Agent workload and SLA compliance'],
+     mock:`<div class="mock"><div class="mock-bar"><iconify-icon icon="solar:chart-2-bold" style="color:#15803D"></iconify-icon><span class="mock-title" style="margin-left:0">Support analytics</span></div><div style="padding:22px"><div style="display:flex;gap:12px;margin-bottom:18px"><div style="flex:1;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px"><div style="font-size:12px;color:var(--muted)">Open</div><div class="stat-num" style="font-size:26px">128</div></div><div style="flex:1;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px"><div style="font-size:12px;color:var(--muted)">Avg resolve</div><div class="stat-num" style="font-size:26px;color:#15803D">3.2h</div></div><div style="flex:1;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:14px"><div style="font-size:12px;color:var(--muted)">SLA met</div><div class="stat-num" style="font-size:26px">96%</div></div></div><div style="display:flex;align-items:flex-end;gap:8px;height:80px">${[55,70,48,82,60,90,75].map(h=>`<div style="flex:1;background:linear-gradient(180deg,#DB9122,#B5760F);border-radius:5px 5px 0 0;height:${h}%"></div>`).join('')}</div></div></div>`},
+  ],
+  band:{eyebrow:'The result', title:'Nothing falls through the cracks', items:[['100%','queries tracked'],['-40%','time to resolve'],['96%','SLA compliance'],['0','lost tickets']]},
+  faqs:[
+    ['Where do tickets come from?','Chats, calls, emails and form submissions are captured as tickets automatically — across every channel you support.'],
+    ['How are tickets assigned?','By intent, agent skill or current workload, with rules you control. Unassigned tickets never sit unattended.'],
+    ['What are SLAs and escalation?','Set response and resolution targets per priority; SuperHippo warns and escalates automatically before a target is breached.'],
+    ['Can we report on performance?','Yes. Track volume, first-response time, resolution rate and SLA compliance from a centralized dashboard.'],
+  ],
+  faqTitle:'Ticketing questions',
+  ctaTitle:'Give every query a home', ctaSub:'See how ticketing keeps your team organized and your customers in the loop.'
+};
+</script>
+<script src="productpage.js"></script>
+<script src="components.js"></script>
+</body>
+</html>
